@@ -15,8 +15,10 @@
   'use strict';
 
   // --- STATE MANAGEMENT ---
+  // Temporarily lock Light Mode (flip to false to re-enable Dark Neon style)
+  const FORCE_LIGHT_THEME = true;
   let currentLang = localStorage.getItem('viet_portfolio_lang') || 'vi';
-  let currentTheme = localStorage.getItem('viet_portfolio_theme') || 'dark';
+  let currentTheme = FORCE_LIGHT_THEME ? 'light' : (localStorage.getItem('viet_portfolio_theme') || 'dark');
   let activeFilter = 'all';
   let currentOpenProjectId = null;
 
@@ -451,6 +453,7 @@
 
   // --- THEME ENGINE (DARK / LIGHT) ---
   function applyTheme(theme) {
+    if (FORCE_LIGHT_THEME) theme = 'light';
     currentTheme = theme;
     localStorage.setItem('viet_portfolio_theme', theme);
     document.documentElement.setAttribute('data-theme', theme);
@@ -476,6 +479,7 @@
   }
 
   function toggleTheme() {
+    if (FORCE_LIGHT_THEME) return;
     applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
   }
 

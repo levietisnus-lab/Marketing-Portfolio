@@ -4246,6 +4246,12 @@ body.light-theme .h-dot.active {
   display: contents;
 }
 
+/* Temporarily hide Dark Neon theme switcher buttons while Light Mode is active */
+#theme-toggle-btn,
+#editor-theme-btn {
+  display: none !important;
+}
+
 /* --- Light Mode (body.light-theme): Full WASP Studio + 3D Dragonfly --- */
 body.light-theme {
   background: linear-gradient(155deg, #f3f5f7 0%, #eceef0 54%, #e6e9ed 100%) fixed !important;
