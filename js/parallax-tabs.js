@@ -112,6 +112,10 @@
       history.pushState(null, '', `#${id}`);
     }
 
+    try {
+      window.dispatchEvent(new CustomEvent('portfolio:tabchange', { detail: { index, id } }));
+    } catch (e) {}
+
     syncHeight();
     updateScrollVar();
     if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: animate ? 'smooth' : 'auto' });

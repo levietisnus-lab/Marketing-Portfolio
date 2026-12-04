@@ -1,6 +1,7 @@
 /**
  * Portfolio Data & Internationalization (VI & EN)
- * Lê Đức Việt - Digital Marketing Executive / Performance & Growth
+ * Lê Đức Việt - Digital Marketing / Content Creator / Multi-disciplinary
+ * (Updated via Live Visual Editor)
  */
 
 const PORTFOLIO_DATA = {
@@ -12,12 +13,12 @@ const PORTFOLIO_DATA = {
       "skills": "Kỹ năng",
       "journey": "Kinh nghiệm",
       "contact": "Liên hệ",
-      "cta": "Tải CV"
+      "cta": "Resume"
     },
     "hero": {
-      "badge": "Sẵn sàng nhận cơ hội việc làm & Hợp tác chiến lược",
-      "greeting": "Xin chào, mình là",
-      "name": "Lê Đức Việt",
+      "badge": "SẴN SÀNG NHẬN CƠ HỘI VIỆC LÀM & HỢP TÁC CHIẾN LƯỢC",
+      "greeting": "XIN CHÀO, MÌNH LÀ",
+      "name": "LÊ ĐỨC VIỆT",
       "role": "Digital Marketing Executive",
       "subRole": "Performance & Growth Marketing | 2+ Năm Thực Chiến",
       "bio": "2+ năm kinh nghiệm thực chiến vận hành Paid Ads (Meta, TikTok Shop GMV Max), quản lý ngân sách quảng cáo 80 – 400Tr/tháng. Trực tiếp xây dựng phễu lead B2B chốt đại lý, tích hợp AI Chatbot & CRM/Zalo Mini App, và điều phối mạng lưới KOC/Affiliate tối ưu CPL/CAC & ROAS.",
@@ -30,9 +31,9 @@ const PORTFOLIO_DATA = {
           "label": "Ngân Sách Ads Quản Lý"
         },
         {
-          "value": 53,
-          "suffix": "",
-          "label": "Đại lý / NPP Chốt Ký Hợp Đồng"
+          "value": 8,
+          "suffix": "+",
+          "label": "Dự Án Thực Chiến Hoàn Thành"
         },
         {
           "value": 34,
@@ -49,9 +50,9 @@ const PORTFOLIO_DATA = {
     },
     "about": {
       "tag": "VỀ BẢN THÂN & CÁCH LÀM VIỆC",
-      "title": "Tập trung vào số liệu thực tế, kiểm soát chi phí và tăng trưởng doanh thu",
+      "title": "TẬP TRUNG VÀO SỐ LIỆU THỰC TẾ, KIỂM SOÁT CHI PHÍ VÀ TĂNG TRƯỞNG DOANH THU",
       "desc1": "Chào bạn, mình là Việt. Mình làm Digital Marketing với tư duy thực chiến: ngân sách bỏ ra phải tạo ra kết quả đo đếm được — dù là số lượng lead đại lý B2B, đơn hàng trên TikTok Shop hay doanh thu thực tế về túi doanh nghiệp.",
-      "desc2": "Mình trực tiếp thực thi (hands-on) từ khâu nghiên cứu tệp khách hàng, lên cấu trúc chiến dịch quảng cáo, sản xuất brief nội dung cho KOC, cho đến tự build dashboard Google Sheets/AI để kiểm soát chỉ số CPL, CTR, ROAS mỗi ngày. Không làm marketing theo cảm tính.",
+      "desc2": "Mình trực tiếp thực thi (hands-on) từ khâu nghiên cứu tệp khách hàng, lên cấu trúc chiến dịch quảng cáo, sản xuất brief nội dung cho KOC, cho đến tự build dashboard để kiểm soát chỉ số CPL, CTR, ROAS mỗi ngày. Không làm marketing theo cảm tính.",
       "coreValues": [
         {
           "title": "Đo lường tận đáy phễu (End-to-End Funnel)",
@@ -69,7 +70,7 @@ const PORTFOLIO_DATA = {
     },
     "services": {
       "tag": "NĂNG LỰC CỐT LÕI",
-      "title": "Năng Lực & Kinh Nghiệm Thực Chiến",
+      "title": "NĂNG LỰC & KINH NGHIỆM THỰC CHIẾN",
       "subtitle": "Hệ thống chuyên môn mình trực tiếp phụ trách, vận hành và tối ưu kết quả.",
       "items": [
         {
@@ -120,8 +121,8 @@ const PORTFOLIO_DATA = {
     },
     "projects": {
       "tag": "CASE STUDIES THỰC CHIẾN",
-      "title": "Case Studies Thực Chiến",
-      "subtitle": "Chi tiết 7 dự án thực tế: Mục tiêu cốt lõi (Key Objectives), Các bước triển khai (Steps), Thành tựu đo lường (Achievements) và Bài học thực tiễn.",
+      "title": "CASE STUDIES THỰC CHIẾN",
+      "subtitle": "Chi tiết 8 dự án thực tế: Mục tiêu cốt lõi (Key Objectives), Các bước triển khai (Steps), Thành tựu đo lường (Achievements) và Bài học thực tiễn.",
       "filterAll": "Tất cả",
       "filterCategories": {
         "automation": "AI & CRM Automation",
@@ -136,37 +137,63 @@ const PORTFOLIO_DATA = {
       "list": [
         {
           "id": "fujiwa-ai-crm-loyalty",
-          "category": "automation",
+          "category": "AI & CRM AUTOMATION",
           "title": "Tích Hợp AI Chatbot Đa Kênh (Easy AI), Zalo Mini App & Hệ Thống CRM Loyalty O2O Cho Fujiwa Việt Nam",
           "client": "Fujiwa Việt Nam",
           "period": "02/2026 – 05/2026",
-          "role": "Project Lead / Digital Marketing Executive – Quản lý trực tiếp & triển khai dự án cùng Easy AI, thiết kế workflow chăm sóc khách hàng, remarketing automation & loyalty, brief giao diện Zalo Mini App và lập kế hoạch thu thập thông tin khách hàng bằng QR Code.",
-          "image": "assets/images/case-fujiwa-ai-crm-loyalty.svg",
-          "heroMetric": "Easy AI Omnichannel | Zalo Mini App & QR O2O",
-          "highlight": "Quản lý trực tiếp dự án tích hợp Easy AI Chatbot đa kênh, xây dựng workflow CSKH – Remarketing Automation – Loyalty, brief UI/UX Zalo Mini App và lập kế hoạch thu thập dữ liệu khách hàng bằng QR Code.",
-          "objective": "• Bối cảnh: Fujiwa Việt Nam mở rộng hệ thống bán hàng đa kênh (Mạng xã hội, Sàn TMĐT, Website) song song với mạng lưới đại lý và điểm bán offline trên toàn quốc.\n• Bài toán: Lượng tin nhắn khách hàng đổ về từ nhiều nền tảng bị phân tán, phản hồi thủ công dễ trễ giờ cao điểm; dữ liệu người mua lẻ tại đại lý/điểm bán offline chưa được thu thập về một nguồn tập trung để chăm sóc lại (Remarketing) và giữ chân khách hàng (Loyalty).\n• Key Objectives: (1) Quản lý trực tiếp và triển khai cùng đối tác Easy AI tích hợp AI Chatbot vào các nền tảng bán hàng & mạng xã hội của Fujiwa Việt Nam; (2) Thiết kế hệ thống workflow chăm sóc khách hàng, remarketing automation và loyalty khép kín; (3) Xây dựng bản Brief giao diện (UI/UX) và luồng trải nghiệm Zalo Mini App; (4) Lên kế hoạch thu thập thông tin khách hàng (First-party Data) bằng mã QR Code kết nối Offline-to-Online (O2O).",
+          "role": "Project Lead / Digital Marketing Executive – Quản lý trực tiếp & triển khai dự án cùng Easy AI, thiết kế 24 workflow chăm sóc khách hàng, remarketing automation & loyalty, brief giao diện Zalo Mini App và lập kế hoạch thu thập thông tin khách hàng bằng QR Code.",
+          "image": "assets/images/easyai-crop-report60d.png",
+          "gallery": [
+            {
+              "src": "assets/images/easyai-crop-report60d.png",
+              "label": "Báo cáo 60 Ngày (1.601 hội thoại • 19.04s phản hồi)"
+            },
+            {
+              "src": "assets/images/easyai-crop-workflows.png",
+              "label": "24 Automation Workflows (3.652 lượt chạy • 93.6% hoàn thành)"
+            },
+            {
+              "src": "assets/images/easyai-crop-zalo-flow.png",
+              "label": "Sơ đồ Node: Phân đơn Đại lý qua Zalo Mini App & ZNS"
+            },
+            {
+              "src": "assets/images/easyai-crop-channels.png",
+              "label": "Quản lý AI Agent & 10 Kênh Hoạt Động Đa Nền Tảng"
+            },
+            {
+              "src": "assets/images/easyai-crop-integrations.png",
+              "label": "Hệ Sinh Thái Tích Hợp (Meta, Zalo OA, Shopee, TikTok, Web)"
+            },
+            {
+              "src": "assets/images/easyai-crop-dashboard.png",
+              "label": "Dashboard Hiệu Suất Chatbot Tháng Hiện Tại"
+            }
+          ],
+          "heroMetric": "3.652 Lượt Auto-Flow (93,6%) | 14.664 Hồ sơ CDP",
+          "highlight": "Quản lý trực tiếp dự án tích hợp Easy AI Chatbot trên 10 kênh (xử lý 1.601 hội thoại, phản hồi 19,04s), vận hành 24 workflow tự động hóa (3.652 lượt thực thi, hoàn thành 93,6%), brief Zalo Mini App và thu thập 14.664 hồ sơ khách hàng CDP.",
+          "objective": "• Bối cảnh: Fujiwa Việt Nam mở rộng hệ thống bán hàng đa kênh (5 Fanpage Facebook, Zalo OA, Instagram, Website fujiwavietnam.vn, Shopee, TikTok Shop) song song với mạng lưới đại lý offline toàn quốc.\n• Bài toán: Lượng tin nhắn khách hàng đổ về từ 10 kênh bị phân tán, phản hồi thủ công dễ trễ giờ cao điểm; dữ liệu người mua lẻ tại đại lý offline chưa được định danh tập trung về CDP để Remarketing và giữ chân khách hàng (Loyalty).\n• Key Objectives: (1) Quản lý trực tiếp & triển khai cùng Easy AI tích hợp AI Chatbot vào 10 kênh bán hàng/MXH và đồng bộ ERP MISA AMIS (1.175 SKU); (2) Thiết kế 24 workflow chăm sóc khách hàng, remarketing automation và loyalty khép kín; (3) Brief giao diện (UI/UX) & luồng phân đơn tự động trên Zalo Mini App Fujiwa; (4) Lên kế hoạch thu thập thông tin khách hàng (First-party Data) bằng QR Code kết nối O2O về CDP.",
           "strategy": [
-            "Bước 1 – Quản lý trực tiếp & triển khai tích hợp Easy AI Chatbot đa kênh: Làm việc trực tiếp với đội ngũ kỹ thuật Easy AI để tích hợp AI Chatbot vào toàn bộ các nền tảng bán hàng và mạng xã hội của Fujiwa Việt Nam (Facebook Fanpage, Messenger, Zalo OA, TikTok Shop, Website); xây dựng kho kịch bản tri thức sản phẩm (nước i-on kiềm, bình 19L, nước súc miệng, Fujiwa Speed), tự động tư vấn 24/7, phân loại nhu cầu sỉ/lẻ và đồng bộ thông tin khách hàng về CRM.",
-            "Bước 2 – Thiết kế Workflow Chăm sóc khách hàng, Remarketing Automation & Loyalty: Xây dựng sơ đồ luồng tự động hóa theo hành trình khách hàng: (a) CSKH tự động sau mua (xác nhận đơn, hướng dẫn sử dụng, khảo sát mức độ hài lòng); (b) Remarketing Automation tự động nhắn nhắc lịch đặt nước định kỳ theo chu kỳ tiêu dùng (7 ngày – 14 ngày – 30 ngày) và kịch bản kích hoạt lại khách hàng ngủ đông kèm voucher cá nhân hóa; (c) Phân hạng thành viên Loyalty (Member / Silver / Gold / VIP) tích điểm đổi quà để tăng tỷ lệ mua lặp lại (Retention & LTV).",
-            "Bước 3 – Brief giao diện (UI/UX) & luồng trải nghiệm Zalo Mini App: Lên khung Wireframe và viết tài liệu Brief giao diện chi tiết cho Zalo Mini App Fujiwa: Màn hình trang chủ hiển thị thẻ thành viên điện tử & số điểm tích lũy, tính năng quét mã QR tích điểm nhanh, danh mục đặt nước giao tận nơi chọn đại lý gần nhất, kho đổi quà/voucher và trung tâm thông báo ZNS.",
-            "Bước 4 – Lên kế hoạch thu thập thông tin khách hàng bằng QR Code (O2O Data Collection): Thiết kế chiến dịch thu thập First-party Data thông qua mã QR gắn trực tiếp trên thùng/chai nước, cổ bình 19L, POSM tại điểm bán đại lý và sự kiện dùng thử; chuẩn hóa luồng 'Quét mã QR → Truy cập Zalo Mini App / Chatbot → Xác thực SĐT nhận ưu đãi / Tích điểm → Lưu trữ hồ sơ khách hàng & phân nhóm tự động đẩy vào phễu Remarketing'."
+            "Bước 1 – Quản lý trực tiếp & tích hợp Easy AI Chatbot trên 10 kênh: Phối hợp trực tiếp cùng đội ngũ Easy AI tích hợp AI Agent 'Fujiwa Vietnam' vào 10 kênh hoạt động (Fujiwa Speed, Fujiwa Vietnam, Life At Fujiwa, Zalo OA, Instagram, Website LiveChat, Shopee Mall, TikTok Shop) và đồng bộ 1.175 sản phẩm từ MISA AMIS; huấn luyện kho tri thức gồm 125 đường link website, 22 tài liệu nội bộ và 49 cặp Q&A chuẩn hóa để AI tự động xử lý 58% hội thoại với tốc độ phản hồi trung bình 19,04 giây.",
+            "Bước 2 – Thiết kế 24 Workflow CSKH, Remarketing Automation & Loyalty: Xây dựng và vận hành 24 luồng tự động hóa (đạt 3.652 lượt thực thi, tỷ lệ hoàn thành 93,6%): (a) Đánh giá khách tiềm năng tự động bằng AI Lead Scoring (841 lượt chạy, 98,7% hoàn thành) & Định danh đại lý theo Meta Ads (473 lượt chạy, 99,8% hoàn thành); (b) Remarketing Automation tự động bám đuổi khách chưa phản hồi 3 nhịp (Follow-up lần 1, 2, 3 với 747 lượt thực thi) và gửi ZNS mời khách đánh giá sau giao hàng; (c) Phân hạng thành viên Loyalty tích điểm đổi quà trên CDP (14.664 hồ sơ khách hàng, 570 Deals đang mở).",
+            "Bước 3 – Brief giao diện (UI/UX) & luồng phân đơn Zalo Mini App Fujiwa: Lên khung Wireframe và triển khai Zalo Mini App 'Fujiwa' (App ID 3064956199099203219) kết nối Zalo Business Solution (ZNS); thiết kế workflow tự động 'Có đơn mới → Tìm đại lý gần nhất → Gửi ZNS mời đại lý nhận đơn → Chờ xác nhận / Tự động chuyển đại lý kế tiếp hoặc báo Admin gán tay' đạt tỷ lệ hoàn thành 100%.",
+            "Bước 4 – Kế hoạch thu thập thông tin khách hàng bằng QR Code (O2O First-Party Data): Thiết kế chiến dịch gắn mã QR thông minh trên thùng/chai nước, cổ bình 19L và POSM tại đại lý; chuẩn hóa luồng 'Quét mã QR → Mở Zalo Mini App / Chatbot → Định danh SĐT nhận ưu đãi & tích điểm → Đồng bộ hồ sơ về CDP (14.664 bản ghi) và tự động đẩy vào phễu Remarketing đặt nước định kỳ'."
           ],
           "results": [
             {
-              "val": "24/7",
-              "label": "Easy AI Chatbot phản hồi đa kênh"
+              "val": "3.652",
+              "label": "Lượt chạy 24 Auto-Flows (93,6% hoàn thành)"
             },
             {
-              "val": "3 Luồng",
-              "label": "Workflow CSKH, Remarketing & Loyalty"
+              "val": "1.601",
+              "label": "Hội thoại / 60 ngày (Phản hồi TB 19,04s)"
             },
             {
-              "val": "Zalo Mini App",
-              "label": "Hoàn thiện UI/UX Brief & User Flow"
+              "val": "10 Kênh",
+              "label": "Tích hợp AI Chatbot + Zalo Mini App"
             },
             {
-              "val": "QR Code O2O",
-              "label": "Kế hoạch thu thập First-party Data"
+              "val": "14.664",
+              "label": "Hồ sơ khách hàng CDP & 570 Deals mở"
             }
           ],
           "learnings": [
@@ -180,8 +207,8 @@ const PORTFOLIO_DATA = {
             "Zalo Mini App UI Brief",
             "QR Code O2O Data"
           ],
-          "desc": "Quản lý trực tiếp dự án tích hợp Easy AI Chatbot đa kênh, xây dựng workflow CSKH – Remarketing Automation – Loyalty, brief UI/UX Zalo Mini App và lập kế hoạch thu thập dữ liệu khách hàng bằng QR Code.",
-          "shortDesc": "Quản lý trực tiếp dự án tích hợp Easy AI Chatbot đa kênh, xây dựng workflow CSKH – Remarketing Automation – Loyalty, brief UI/UX Zalo Mini App và lập kế hoạch thu thập dữ liệu khách hàng bằng QR Code."
+          "desc": "Quản lý trực tiếp dự án tích hợp Easy AI Chatbot trên 10 kênh (xử lý 1.601 hội thoại, phản hồi 19,04s), vận hành 24 workflow tự động hóa (3.652 lượt thực thi, hoàn thành 93,6%), brief Zalo Mini App và thu thập 14.664 hồ sơ khách hàng CDP.",
+          "shortDesc": "Quản lý trực tiếp dự án tích hợp Easy AI Chatbot trên 10 kênh (xử lý 1.601 hội thoại, phản hồi 19,04s), vận hành 24 workflow tự động hóa (3.652 lượt thực thi, hoàn thành 93,6%), brief Zalo Mini App và thu thập 14.664 hồ sơ khách hàng CDP."
         },
         {
           "id": "fujiwa-dealer-leadgen",
@@ -234,7 +261,7 @@ const PORTFOLIO_DATA = {
         },
         {
           "id": "agrizen-market-entry",
-          "category": "planning",
+          "category": "MARKET PLANNING",
           "title": "Thâm Nhập Thị Trường Phân Bón Hữu Cơ Agrizen Tại Tây Nguyên & Miền Tây",
           "client": "Agrizen – Phân bón hữu cơ vi sinh",
           "period": "05/2025 – 01/2026",
@@ -282,8 +309,206 @@ const PORTFOLIO_DATA = {
           "shortDesc": "Chiến lược thâm nhập thị trường ngách: Chọn đúng vùng trọng điểm, USP minh bạch và phễu chốt đơn Messenger đạt tỉ lệ chốt 34,4%."
         },
         {
+          "id": "starline-ecom-bi-dashboard",
+          "category": "TIKTOK SHOP & E-COM",
+          "title": "Xây Dựng Hệ Thống Real-Time Ecom BI Dashboard (Starline) & Quản Trị Unit Economics Đa Sàn (TikTok Shop & Shopee)",
+          "client": "Fujiwa Việt Nam · Starline BI",
+          "period": "06/2026 – 11/2026 (Luỹ kế 6 tháng)",
+          "role": "E-commerce & Performance BI Specialist – Tự thiết kế kiến trúc 5 tầng dữ liệu, kết nối TikTok Shop & Shopee Open API (Google Apps Script), phân tích Unit Economics (CLV, CAC, CRR, TBP) và tối ưu 133 chiến dịch GMV Max.",
+          "image": "assets/images/ecom-overview-6months.png",
+          "gallery": [
+            {
+              "src": "assets/images/ecom-overview-6months.png",
+              "label": "Overview 6 Tháng (2,035 Tỷ GMV • 1,795 Tỷ Thuần • 7.777 Đơn)"
+            },
+            {
+              "src": "assets/images/ecom-marketing-roas-1263x.png",
+              "label": "Marketing & GMV Max T10 (ROAS 12,63x • 147,25 Tr • CPA 19,2K)"
+            },
+            {
+              "src": "assets/images/ecom-customers-unit-economics.png",
+              "label": "Unit Economics (4.149 KH • CLV 487K • CAC 13,9K • CLV/CAC 34,8x)"
+            },
+            {
+              "src": "assets/images/ecom-products-117skus.png",
+              "label": "Ma trận 117 SKUs (9.949 thùng bán ra • Top 1 IK450-T: 473,16 Tr)"
+            },
+            {
+              "src": "assets/images/ecom-overview-aug-peak.png",
+              "label": "Đỉnh Doanh Số Tháng 8/2026 (493,95 Tr GMV ▲30,5% • AOV 314.655₫)"
+            },
+            {
+              "src": "assets/images/ecom-gmvmax-6months.png",
+              "label": "Luỹ Kế 133 Chiến Dịch GMV Max (487,95 Tr Doanh thu Ads • 2.087 Đơn)"
+            }
+          ],
+          "heroMetric": "2,035 Tỷ GMV (7.777 Đơn) | ROAS 12,63x | CLV/CAC 34,8x",
+          "highlight": "Tự xây dựng hệ thống Real-time Ecom BI Dashboard (Starline) đồng bộ TikTok Shop & Shopee API mỗi 20s; bóc tách sâu 5 tầng dữ liệu (Unit Economics CLV/CAC = 34,8x, Ma trận 117 SKUs, Cohort Retention & 133 chiến dịch GMV Max đạt đỉnh ROAS 12,63x – 22,19x), đưa tổng GMV 6 tháng vượt 2,035 tỷ VNĐ (7.777 đơn).",
+          "objective": "• Bối cảnh: Khi quy mô đơn hàng đa sàn (TikTok Shop Mall & Shopee Mall) tăng lên hàng nghìn đơn mỗi tháng với 117 SKUs, báo cáo mặc định của từng sàn bị rời rạc và có độ trễ.\n• Bài toán: Không đo lường được Unit Economics liên sàn (AOV, CLV, CAC, CRR, PF, TBP), khó kiểm soát tỷ lệ đơn huỷ/hoàn theo từng mã thùng nước nặng và thiếu công cụ đối soát mốc chốt kho 17:00 hàng ngày.\n• Key Objectives: (1) Xây dựng hệ thống Ecom BI Dashboard (Starline) tự động đồng bộ Real-time 20s từ TikTok Shop API, TikTok Analytics API & Shopee Open API; (2) Thiết lập mô hình phân tích 5 tầng dữ liệu để tối ưu dịch chuyển kênh (từ Shopee 92% sang TikTok Shop 92%); (3) Kiểm soát tỷ lệ CLV/CAC > 30x và tối ưu ROAS trên 133 chiến dịch GMV Max.",
+          "strategy": [
+            "Bước 1 – Kiến trúc Hệ thống Real-time Ecom BI Dashboard (Starline) 5 Tầng: Tự thiết kế và lập trình hệ thống BI trên Google Apps Script kết nối trực tiếp TikTok Shop Open API, TikTok Analytics API & Shopee API (tự động làm mới mỗi 20 giây, chuẩn hóa quy tắc chốt đơn xuất kho lúc 17:00 hàng ngày), chia thành 5 phân hệ: Overview, Orders, Products, Customers (Unit Economics) và Marketing (Full-funnel Ads Attribution).",
+            "Bước 2 – Phân tích Ma trận 117 SKUs & Cấu trúc Thùng Kéo AOV: Dựa trên bảng xếp hạng SKU để tập trung nguồn lực vào 4 mã chủ lực giữ AOV ở mức 266.277₫ (đỉnh Tháng 8 đạt 314.655₫): Thùng 24 chai 450ml [IK450-T] (473,16 triệu / 2.611 thùng), Thùng 12 chai 1250ml [IK1250-T] (329,20 triệu / 1.682 thùng), Thùng 20 chai 680ml [IK680-T] (326,47 triệu / 1.497 thùng) và Thùng 24 chai 300ml [IK300-T] (271,22 triệu / 1.795 thùng), kết hợp dòng biên lợi nhuận cao Nước Hydrogen [HG270] (Giá TB 1,77 triệu/thùng).",
+            "Bước 3 – Phân tích Content Attribution & Tối ưu 133 Chiến dịch GMV Max: Điều phối ngân sách theo dữ liệu đóng góp của từng định dạng nội dung: Tháng 9 đẩy mạnh Video (đóng góp 36,3% GMV = 139,8 triệu) & Thẻ sản phẩm (33,2% GMV = 127,8 triệu) giúp TikTok Shop tăng +82% MoM lên 286,6 triệu; Tháng 10 tối ưu cắt giảm 19,8% chi phí ads nhưng tăng doanh thu ads lên 147,25 triệu, đưa ROAS toàn shop đạt đỉnh 12,63x (chiến dịch Flagship …916625 đạt ROAS 22,19x); Tháng 11 đẩy mạnh Livestream chiếm 46,2% tổng GMV (69,48 triệu chỉ trong 18 ngày).",
+            "Bước 4 – Đo lường Sâu Unit Economics (AOV, CLV, CAC, CRR, PF, TBP) & Cohort Khách Quay Lại: Theo dõi hành vi của 4.149 khách hàng định danh trên Dashboard: Khách quay lại (466 KH, CRR đạt đỉnh 20,7% vào T8 với chu kỳ mua lại TBP chỉ 7,5 ngày) có mức chi tiêu trung bình 684.586₫/khách (cao hơn +70,8% so với khách mới 400.747₫) và tần suất đặt 2,71 đơn/khách, đưa tỷ lệ CLV / CAC toàn hệ thống đạt 34,8x (CLV 487.366₫ vs CAC chỉ 13.981₫)."
+          ],
+          "results": [
+            {
+              "val": "2,035 Tỷ",
+              "label": "Tổng GMV 6 Tháng (1,795 Tỷ Doanh thu thuần)"
+            },
+            {
+              "val": "7.777 Đơn",
+              "label": "9.949 Thùng/SP bán ra trên 117 SKUs"
+            },
+            {
+              "val": "12,63x",
+              "label": "Đỉnh ROAS GMV Max Toàn Shop (CPA ~19,2K)"
+            },
+            {
+              "val": "34,8x",
+              "label": "Tỷ lệ CLV / CAC (CLV 487K • CAC 13,9K)"
+            }
+          ],
+          "dashboardAnalysis": {
+            "title": "Cấu Trúc Phân Tích 5 Tầng Ecom BI Dashboard (Starline) & Số Liệu Sâu (01/06 – 18/11/2026)",
+            "subtitle": "Hệ thống BI tự động đồng bộ Real-time mỗi 20s từ TikTok Shop API, TikTok Analytics API & Shopee Open API theo mốc chốt kho 17:00 hàng ngày.",
+            "unitEconomics": [
+              {
+                "code": "AOV",
+                "val": "266.277₫",
+                "sub": "Đỉnh T8: 314.655₫ • Giá trị đơn TB"
+              },
+              {
+                "code": "CLV",
+                "val": "487.366₫",
+                "sub": "Đỉnh T8: 498.574₫ • Giá trị vòng đời KH"
+              },
+              {
+                "code": "CAC",
+                "val": "13.981₫",
+                "sub": "Đỉnh T8: 4.047₫ • 58M Ads ÷ 4.149 KH"
+              },
+              {
+                "code": "CLV / CAC",
+                "val": "34,8x",
+                "sub": "Hiệu suất sinh lời trên chi phí thu hút KH"
+              },
+              {
+                "code": "CRR & Cohort",
+                "val": "+70,8%",
+                "sub": "KH cũ chi 684,5K (2,71 đơn) vs Mới 400,7K"
+              },
+              {
+                "code": "PF & TBP",
+                "val": "1,62 đơn",
+                "sub": "Chu kỳ mua lại TB 28,1 ngày (T8: 7,5 ngày)"
+              }
+            ],
+            "layers": [
+              {
+                "name": "Tầng 1 – Executive GMV, Net Revenue & Content Attribution (Overview)",
+                "detail": "Đo lường tức thời Tổng GMV (2.035.157.853₫), Doanh thu thuần trừ huỷ (1.794.969.987₫), tỷ trọng nền tảng (TikTok Shop 52% = 926,6 Tr vs Shopee 48% = 868,4 Tr) và bóc tách nguồn đơn theo loại nội dung: LIVE (đạt 46,2% GMV = 69,48 Tr trong T11), Video (đạt 36,3% GMV = 139,8 Tr trong T9) và Thẻ sản phẩm (33,2% GMV = 127,8 Tr), phân tách rõ GMV tự vận hành (Người bán) và Affiliate (Liên kết)."
+              },
+              {
+                "name": "Tầng 2 – Unit Economics Engine & Phân Tích Cohort Khách Hàng (Customers)",
+                "detail": "Tự động tính toán 6 chỉ số cốt lõi trên tập 4.149 khách hàng: AOV (266.277₫), CLV (487.366₫), CAC (13.981₫), CRR (11,2% luỹ kế, đạt đỉnh 20,7% trong T8 với 222/1.074 KH quay lại), PF (1,62 đơn/khách) và TBP (28,1 ngày trên 1.166 KH mua ≥ 2 lần). Bảng đối chiếu Cohort chứng minh tệp Khách quay lại có giá trị chi tiêu cao hơn +70,8% (684.586₫ vs 400.747₫)."
+              },
+              {
+                "name": "Tầng 3 – Ma Trận Hiệu Suất 117 SKUs & Cảnh Báo Huỷ/Hoàn (Products)",
+                "detail": "Theo dõi 9.949 thùng/sản phẩm bán ra (Giá TB 180.412₫/SP). Xếp hạng đóng góp doanh thu & tỷ lệ huỷ từng mã: #1 Thùng 24 chai 450ml [IK450-T] (473,16 Tr • 2.611 thùng • 1.977 đơn); #2 Thùng 12 chai 1250ml [IK1250-T] (329,20 Tr • 1.682 thùng); #3 Thùng 20 chai 680ml [IK680-T] (326,47 Tr • 1.497 thùng); #4 Thùng 24 chai 300ml [IK300-T] (271,22 Tr • 1.795 thùng); dòng cao cấp Nước Hydrogen [HG270] mang về 53,46 Tr với đơn giá 1,77 Tr/thùng."
+              },
+              {
+                "name": "Tầng 4 – Full-Funnel TikTok Analytics & 133 Chiến Dịch GMV Max (Marketing)",
+                "detail": "Kết nối TikTok Analytics API đo phễu Hiển thị SP (577.507 lượt T10) → Xem trang SP (14.103 lượt) → Đơn hàng. Quản lý 133 chiến dịch GMV Max: Tổng chi phí 58,01 Tr tạo ra 487,95 Tr doanh thu Ads (2.087 đơn, ROAS TB 8,41x). Giai đoạn T8–T10 duy trì ROAS toàn shop 10,00x – 12,63x; các chiến dịch Flagship đạt đỉnh ROAS vượt trội: Chiến dịch …916625 đạt ROAS 22,19x (T10) & 21,59x (T11, CPA 10.911₫/đơn); Chiến dịch …677313 đạt 19,55x; Chiến dịch …680977 mang về 121,58 Tr (578 đơn, ROAS 11,13x)."
+              },
+              {
+                "name": "Tầng 5 – Đối Soát Quyết Toán Real-time & Chẩn Đoán Lý Do Huỷ (Orders)",
+                "detail": "Theo dõi chi tiết 7.777 đơn hàng theo mốc 17:00 hàng ngày, đối soát cột Tổng tiền vs Quyết toán thực nhận về ví, kiểm soát tỷ lệ đơn hoàn sau ship ở mức 5,4% (385/7.124 đơn) và thống kê tự động lý do huỷ đơn (phí ship cao, đổi địa chỉ, đổi combo) để tối ưu chính sách trợ giá vận chuyển."
+              }
+            ],
+            "monthlyHeaders": [
+              "Giai đoạn",
+              "Tổng GMV",
+              "Doanh thu thuần",
+              "Số đơn",
+              "AOV",
+              "Tỷ trọng Kênh",
+              "Điểm nhấn Phân tích & ROAS"
+            ],
+            "monthlyRows": [
+              [
+                "Tháng 6/2026",
+                "299,14 Tr",
+                "258,50 Tr",
+                "1.196",
+                "248.320₫",
+                "Shopee 92% · TikTok 8%",
+                "Giai đoạn nền tảng Shopee chủ lực (237,4 Tr)"
+              ],
+              [
+                "Tháng 7/2026",
+                "383,83 Tr",
+                "325,50 Tr",
+                "1.354",
+                "282.551₫",
+                "Shopee 76% · TikTok 24%",
+                "GMV tăng +28,3% MoM; TikTok tăng gấp 3,6x lên 76,9 Tr"
+              ],
+              [
+                "Tháng 8/2026",
+                "493,95 Tr",
+                "424,78 Tr",
+                "1.544",
+                "314.655₫",
+                "Shopee 63% · TikTok 37%",
+                "Đỉnh GMV & AOV; CRR 20,7%, CAC 4.047₫, ROAS 11,73x"
+              ],
+              [
+                "Tháng 9/2026",
+                "430,76 Tr",
+                "385,27 Tr",
+                "1.833",
+                "244.774₫",
+                "TikTok 74% · Shopee 26%",
+                "Đỉnh 1.833 đơn; TikTok 286,6 Tr (+82%), Video 36,3%, ROAS 10,0x"
+              ],
+              [
+                "Tháng 10/2026",
+                "274,95 Tr",
+                "250,40 Tr",
+                "1.171",
+                "245.976₫",
+                "TikTok 92% · Shopee 8%",
+                "Giảm 19,8% chi phí Ads nhưng ROAS toàn shop lập đỉnh 12,63x"
+              ],
+              [
+                "Tháng 11 (18 ngày)",
+                "152,52 Tr",
+                "150,51 Tr",
+                "679",
+                "247.544₫",
+                "TikTok 87% · Shopee 13%",
+                "Tăng trưởng ▲61,3%; LIVE chiếm 46,2% GMV; CD …916625 ROAS 21,59x"
+              ]
+            ]
+          },
+          "learnings": [
+            "Việc tự xây dựng hệ thống Real-time Ecom BI Dashboard (Starline) giúp nhìn xuyên suốt từ tầng Quảng cáo (ROAS, CPA) xuống tận Unit Economics (CLV/CAC = 34,8x, CRR, TBP) và hành vi mua lặp lại của từng SKU, từ đó tự tin dịch chuyển ngân sách sang TikTok Shop (từ 8% lên 92%) mà vẫn giữ biên lợi nhuận ròng tối ưu.",
+            "Bước tiếp theo: Kết nối dữ liệu tập 466 khách hàng mua lặp lại trên Ecom Dashboard với luồng Zalo ZNS / Mini App để tự động nhắc lịch đặt nước định kỳ vào ngày thứ 25 (trước ngưỡng TBP trung bình 28,1 ngày)."
+          ],
+          "tags": [
+            "Custom Ecom BI Dashboard",
+            "TikTok Shop GMV Max",
+            "Unit Economics (CLV/CAC)",
+            "Shopee & TikTok Open API",
+            "ROAS 12.63x - 22.19x"
+          ],
+          "desc": "Tự xây dựng hệ thống Real-time Ecom BI Dashboard (Starline) đồng bộ TikTok Shop & Shopee API mỗi 20s; bóc tách sâu 5 tầng dữ liệu (Unit Economics CLV/CAC = 34,8x, Ma trận 117 SKUs, Cohort Retention & 133 chiến dịch GMV Max đạt đỉnh ROAS 12,63x – 22,19x), đưa tổng GMV 6 tháng vượt 2,035 tỷ VNĐ (7.777 đơn).",
+          "shortDesc": "Tự xây dựng hệ thống Real-time Ecom BI Dashboard (Starline) đồng bộ TikTok Shop & Shopee API mỗi 20s; bóc tách sâu 5 tầng dữ liệu (Unit Economics CLV/CAC = 34,8x, Ma trận 117 SKUs, Cohort Retention & 133 chiến dịch GMV Max đạt đỉnh ROAS 12,63x – 22,19x), đưa tổng GMV 6 tháng vượt 2,035 tỷ VNĐ (7.777 đơn)."
+        },
+        {
           "id": "fujiwa-tiktok-shop",
-          "category": "ecommerce",
+          "category": "TIKTOK SHOP & E-COM",
           "title": "Tối Ưu Gian Hàng TikTok Shop & Vận Hành GMV Max Cho Nước I-on Kiềm Fujiwa",
           "client": "Fujiwa Việt Nam",
           "period": "02/2026 – 05/2026",
@@ -332,7 +557,7 @@ const PORTFOLIO_DATA = {
         },
         {
           "id": "fujiwa-affiliate-koc",
-          "category": "affiliate",
+          "category": "KOC & AFFILIATE",
           "title": "Xây Mạng Lưới KOC & Affiliate Cho Fujiwa Với Brand Brief Chuẩn Hóa",
           "client": "Fujiwa Việt Nam",
           "period": "02/2026 – 05/2026",
@@ -480,7 +705,7 @@ const PORTFOLIO_DATA = {
     },
     "skills": {
       "tag": "CÔNG CỤ & KỸ NĂNG CHUYÊN MÔN",
-      "title": "Kỹ Năng & Công Cụ Thực Chiến",
+      "title": "KỸ NĂNG & CÔNG CỤ THỰC CHIẾN",
       "subtitle": "Các nền tảng, công cụ và phương pháp luận mình sử dụng hàng ngày để vận hành chiến dịch.",
       "groups": [
         {
@@ -569,7 +794,7 @@ const PORTFOLIO_DATA = {
     },
     "journey": {
       "tag": "KINH NGHIỆM LÀM VIỆC",
-      "title": "Hành Trình Sự Nghiệp & Kinh Nghiệm",
+      "title": "HÀNH TRÌNH SỰ NGHIỆP & KINH NGHIỆM",
       "subtitle": "Các vị trí thực tế và trách nhiệm chính mình đã đảm nhận.",
       "timeline": [
         {
@@ -600,7 +825,7 @@ const PORTFOLIO_DATA = {
     },
     "contact": {
       "tag": "KẾT NỐI & HỢP TÁC",
-      "title": "Cùng Tạo Nên Đột Phá Mới",
+      "title": "CÙNG TẠO NÊN ĐỘT PHÁ MỚI",
       "subtitle": "Bạn đang tìm kiếm một nhân sự Digital Marketing thực chiến, hay muốn trao đổi về dự án tăng trưởng doanh thu? Hãy kết nối với mình!",
       "infoTitle": "Thông tin liên hệ trực tiếp",
       "email": "leducviet038@gmail.com",
@@ -629,7 +854,7 @@ const PORTFOLIO_DATA = {
       "successMsg": "Ứng dụng email của bạn đã mở với nội dung soạn sẵn – chỉ cần bấm Gửi. Nếu không thấy, hãy email trực tiếp tới leducviet038@gmail.com."
     },
     "footer": {
-      "copyright": "© 2026 Lê Đức Việt. All rights reserved. Crafted with passion & modern web technologies.",
+      "copyright": "",
       "backToTop": "Lên đầu trang"
     },
     "modal": {
@@ -669,9 +894,9 @@ const PORTFOLIO_DATA = {
           "label": "Monthly Ad Budget Managed (USD)"
         },
         {
-          "value": 53,
-          "suffix": "",
-          "label": "Closed B2B Dealers & Distributors"
+          "value": 8,
+          "suffix": "+",
+          "label": "Completed Marketing Projects"
         },
         {
           "value": 34,
@@ -760,7 +985,7 @@ const PORTFOLIO_DATA = {
     "projects": {
       "tag": "CASE STUDIES & MEASURED IMPACT",
       "title": "Featured Case Studies",
-      "subtitle": "Deep dive into 7 real campaigns: Key Objectives, Execution Steps, Measurable Achievements, and Key Takeaways.",
+      "subtitle": "Deep dive into 8 real campaigns: Key Objectives, Execution Steps, Measurable Achievements, and Key Takeaways.",
       "filterAll": "All",
       "filterCategories": {
         "automation": "AI & CRM Automation",
@@ -779,33 +1004,59 @@ const PORTFOLIO_DATA = {
           "title": "Omnichannel AI Chatbot Integration (Easy AI), Zalo Mini App Brief & QR O2O CRM Loyalty for Fujiwa Vietnam",
           "client": "Fujiwa Vietnam",
           "period": "02/2026 – 05/2026",
-          "role": "Project Lead / Digital Marketing Executive – Directly managed Easy AI chatbot integration across sales & social channels, built customer care/remarketing automation/loyalty workflows, drafted Zalo Mini App UI/UX briefs, and planned QR Code customer data collection.",
-          "image": "assets/images/case-fujiwa-ai-crm-loyalty.svg",
-          "heroMetric": "Easy AI Omnichannel | Zalo Mini App & QR O2O",
-          "highlight": "Directly managed Easy AI omnichannel chatbot integration, designed automated Customer Care – Remarketing – Loyalty workflows, briefed the Zalo Mini App UI/UX, and planned O2O customer data collection via QR Code.",
-          "objective": "• Context: Fujiwa Vietnam rapidly expanded its omnichannel footprint across social platforms, e-commerce marketplaces, and nationwide offline dealership touchpoints.\n• Challenge: High volumes of inbound customer inquiries across disparate channels led to manual response bottlenecks, while offline retail consumer data remained disconnected from centralized CRM remarketing and loyalty retention.\n• Key Objectives: (1) Directly manage and deploy the Easy AI project to integrate AI Chatbots across Fujiwa Vietnam's sales and social media platforms; (2) Architect end-to-end workflows for customer care, remarketing automation, and loyalty; (3) Develop the UI/UX design brief and user flow for the Fujiwa Zalo Mini App; (4) Plan first-party customer data collection via QR Codes across offline and online touchpoints.",
+          "role": "Project Lead / Digital Marketing Executive – Directly managed Easy AI chatbot integration across 10 sales & social channels, built 24 customer care/remarketing/loyalty workflows, drafted Zalo Mini App UI/UX briefs, and planned QR Code customer data collection.",
+          "image": "assets/images/easyai-crop-report60d.png",
+          "gallery": [
+            {
+              "src": "assets/images/easyai-crop-report60d.png",
+              "label": "60-Day Performance (1,601 Chats • 19.04s Avg Response)"
+            },
+            {
+              "src": "assets/images/easyai-crop-workflows.png",
+              "label": "24 Automation Workflows (3,652 Runs • 93.6% Completion)"
+            },
+            {
+              "src": "assets/images/easyai-crop-zalo-flow.png",
+              "label": "Node Flow: Automated Dealer Order Routing via Zalo Mini App & ZNS"
+            },
+            {
+              "src": "assets/images/easyai-crop-channels.png",
+              "label": "AI Agent & 10 Active Omnichannel Connections"
+            },
+            {
+              "src": "assets/images/easyai-crop-integrations.png",
+              "label": "Omnichannel Ecosystem (Meta, Zalo OA, Shopee, TikTok, Web)"
+            },
+            {
+              "src": "assets/images/easyai-crop-dashboard.png",
+              "label": "Monthly Chatbot Performance Dashboard"
+            }
+          ],
+          "heroMetric": "3,652 Auto-Flows (93.6%) | 14,664 CDP Profiles",
+          "highlight": "Directly managed Easy AI chatbot integration across 10 channels (1,601 chats, 19.04s response), engineered 24 automated workflows (3,652 executions at 93.6% completion), briefed the Zalo Mini App UI/UX, and scaled CDP to 14,664 customer profiles.",
+          "objective": "• Context: Fujiwa Vietnam rapidly expanded its omnichannel footprint across 10 digital channels (5 Facebook Fanpages, Zalo OA, Instagram, Website LiveChat, Shopee Mall, TikTok Shop) alongside nationwide offline dealerships.\n• Challenge: High volumes of inbound inquiries across disparate platforms created manual response bottlenecks, while offline consumer data remained disconnected from centralized CRM remarketing and loyalty retention.\n• Key Objectives: (1) Directly manage Easy AI deployment across 10 sales/social channels and sync MISA AMIS ERP (1,175 SKUs); (2) Architect 24 automated workflows for customer care, remarketing, and loyalty; (3) Brief the UI/UX and automated dealer routing flow for the Fujiwa Zalo Mini App; (4) Plan first-party customer data collection via QR Codes into CDP.",
           "strategy": [
-            "Step 1 – Direct Project Management & Easy AI Omnichannel Chatbot Integration: Partnered directly with Easy AI engineers to integrate AI Chatbots across Fujiwa Vietnam's sales and social channels (Facebook Fanpage, Messenger, Zalo OA, TikTok Shop, Website); structured product knowledge bases, automated 24/7 consultation, segmented B2B vs. B2C intent, and synced customer profiles into CRM.",
-            "Step 2 – Customer Care, Remarketing Automation & Loyalty Workflow Architecture: Engineered automated lifecycle flows: (a) Post-purchase care (order confirmation, usage guides, satisfaction check-ins); (b) Remarketing Automation triggered by water consumption cycles (7-day, 14-day, 30-day refill reminders) and win-back sequences with personalized vouchers; (c) Tiered Loyalty program (Member / Silver / Gold / VIP) with point accumulation and reward redemption to maximize retention and LTV.",
-            "Step 3 – Zalo Mini App UI/UX Brief & User Journey Design: Authored the comprehensive UI/UX Brief and screen wireframes for the Fujiwa Zalo Mini App: Home dashboard displaying digital membership card & loyalty points, 1-tap QR code scanner for point collection, quick water ordering routed to the nearest dealer, voucher reward catalog, and automated ZNS notifications.",
-            "Step 4 – QR Code Customer Data Collection Plan (O2O First-Party Data): Formulated the Offline-to-Online data capture strategy using smart QR codes printed on bottle cartons, 19L gallon necks, dealer POSM standees, and sampling booths; standardized the conversion flow: 'Scan QR → Open Zalo Mini App / AI Chatbot → Verify phone for instant reward / points → Tag customer segment into automated Remarketing & Loyalty workflows'."
+            "Step 1 – Direct Project Management & 10-Channel Easy AI Integration: Partnered directly with Easy AI engineers to deploy the 'Fujiwa Vietnam' AI Agent across 10 active channels (Fujiwa Speed, Fujiwa Vietnam, Life At Fujiwa, Zalo OA, Instagram, Website Chat, Shopee, TikTok Shop) synced with MISA AMIS ERP (1,175 SKUs); trained the AI Knowledge Base on 125 website URLs, 22 internal documents, and 49 Q&A pairs, handling 58% of conversations autonomously with a 19.04s average response time.",
+            "Step 2 – 24 Customer Care, Remarketing Automation & Loyalty Workflows: Engineered 24 live automation flows achieving 3,652 executions and a 93.6% completion rate: (a) AI Lead Scoring & Qualification (841 runs, 98.7% completion) & Meta Ads Dealer Identification (473 runs, 99.8% completion); (b) 3-Step Omnichannel Remarketing Follow-up for unresponsive leads (747 runs) and automated post-delivery ZNS review requests; (c) Tiered Loyalty & CDP profile unification across 14,664 customer records and 570 active Kanban deals.",
+            "Step 3 – Zalo Mini App UI/UX Brief & Automated Dealer Order Routing: Authored the UI/UX Brief for the Fujiwa Zalo Mini App (App ID 3064956199099203219) integrated with Zalo Business Solution (ZNS); built the automated node flow 'New Order → Locate Nearest Dealer → Send ZNS Dealer Invite → Await Confirmation / Re-route or Alert Admin' achieving 100% completion.",
+            "Step 4 – QR Code Customer Data Collection Plan (O2O First-Party Data): Designed smart QR code campaigns across bottle cartons, 19L gallon necks, and dealer POSM standees; standardized the conversion flow 'Scan QR → Open Zalo Mini App / Chatbot → Verify Phone & Earn Points → Sync to 14,664-record CDP & Trigger Refill Remarketing'."
           ],
           "results": [
             {
-              "val": "24/7",
-              "label": "Easy AI Omnichannel Chatbot"
+              "val": "3,652",
+              "label": "Workflow Executions (24 Flows • 93.6% Done)"
             },
             {
-              "val": "3 Flows",
-              "label": "Care, Remarketing & Loyalty Automation"
+              "val": "1,601",
+              "label": "Chats in 60 Days (19.04s Avg Response)"
             },
             {
-              "val": "Zalo Mini App",
-              "label": "Complete UI/UX Brief & Wireframe Flow"
+              "val": "10 Channels",
+              "label": "Connected to Easy AI & Zalo Mini App"
             },
             {
-              "val": "QR Code O2O",
-              "label": "First-Party Data Collection Plan"
+              "val": "14,664",
+              "label": "CDP Customer Profiles & 570 Open Deals"
             }
           ],
           "learnings": [
@@ -919,6 +1170,204 @@ const PORTFOLIO_DATA = {
           ],
           "desc": "Niche market entry strategy against corporate legacy giants: Pinpoint regional focus, verifiable USP, and a Messenger conversion funnel delivering 34.4% close rate.",
           "shortDesc": "Niche market entry strategy against corporate legacy giants: Pinpoint regional focus, verifiable USP, and a Messenger conversion funnel delivering 34.4% close rate."
+        },
+        {
+          "id": "starline-ecom-bi-dashboard",
+          "category": "ecommerce",
+          "title": "Custom Real-Time E-Commerce BI Dashboard (Starline) & Multi-Platform Unit Economics (TikTok Shop & Shopee)",
+          "client": "Fujiwa Vietnam · Starline BI",
+          "period": "06/2026 – 11/2026 (6-Month Cumulative)",
+          "role": "E-commerce & Performance BI Specialist – Architected the 5-layer real-time BI platform on Google Apps Script via TikTok Shop & Shopee Open APIs, modeled Unit Economics (CLV, CAC, CRR, TBP), and optimized 133 GMV Max campaigns.",
+          "image": "assets/images/ecom-overview-6months.png",
+          "gallery": [
+            {
+              "src": "assets/images/ecom-overview-6months.png",
+              "label": "6-Month Overview ($81.4K Gross GMV • $71.8K Net • 7,777 Orders)"
+            },
+            {
+              "src": "assets/images/ecom-marketing-roas-1263x.png",
+              "label": "Oct Marketing & GMV Max (12.63x ROAS • $5.89K Ads Rev • $0.77 CPA)"
+            },
+            {
+              "src": "assets/images/ecom-customers-unit-economics.png",
+              "label": "Unit Economics (4,149 Buyers • CLV $19.49 • CAC $0.56 • 34.8x CLV/CAC)"
+            },
+            {
+              "src": "assets/images/ecom-products-117skus.png",
+              "label": "117-SKU Matrix (9,949 Units Sold • #1 SKU IK450-T: $18.9K)"
+            },
+            {
+              "src": "assets/images/ecom-overview-aug-peak.png",
+              "label": "August Peak Performance ($19.76K GMV ▲30.5% • AOV $12.59)"
+            },
+            {
+              "src": "assets/images/ecom-gmvmax-6months.png",
+              "label": "133 GMV Max Campaigns ($19.52K Ads Revenue • 2,087 Orders)"
+            }
+          ],
+          "heroMetric": "$81.4K GMV (7,777 Orders) | 12.63x ROAS | 34.8x CLV/CAC",
+          "highlight": "Engineered a custom real-time E-Commerce BI Dashboard (Starline) syncing TikTok Shop & Shopee APIs every 20s; analyzed 5 deep data layers (CLV/CAC = 34.8x, 117-SKU matrix, cohort retention, and 133 GMV Max campaigns peaking at 12.63x–22.19x ROAS), driving $81,400+ in 6-month GMV across 7,777 orders.",
+          "objective": "• Context: Scaling multi-marketplace operations (TikTok Shop Mall & Shopee Mall) across 117 SKUs and thousands of monthly orders exposed limitations in native seller center reports.\n• Challenge: Siloed marketplace analytics lacked cross-channel Unit Economics (AOV, CLV, CAC, CRR, PF, TBP), SKU-level cancellation diagnostics, and daily 17:00 warehouse cutoff reconciliation.\n• Key Objectives: (1) Build a custom Real-time E-Commerce BI Dashboard (Starline) polling TikTok Shop API, TikTok Analytics API & Shopee Open API every 20s; (2) Establish a 5-layer analytical framework to guide channel allocation (scaling TikTok Shop from 8% to 92% revenue share); (3) Maintain CLV/CAC > 30x and scale 133 GMV Max campaigns.",
+          "strategy": [
+            "Step 1 – 5-Layer Real-Time E-Commerce BI Dashboard Architecture (Starline): Engineered a full-stack BI web app on Google Apps Script connected to TikTok Shop Open API, TikTok Analytics API & Shopee API (20s auto-refresh, standardized 17:00 daily warehouse cutoff) structured into 5 analytical modules: Overview, Orders, Products, Customers (Unit Economics), and Marketing (Full-Funnel Attribution).",
+            "Step 2 – 117-SKU Portfolio Matrix & Multi-Carton AOV Optimization: Leveraged SKU velocity data to scale 4 core volume drivers while maintaining a $10.65 AOV (peaking at $12.59 in Aug): 24-Bottle 450ml Carton [IK450-T] ($18,926 / 2,611 cartons), 12-Bottle 1250ml Carton [IK1250-T] ($13,168 / 1,682 cartons), 20-Bottle 680ml Carton [IK680-T] ($13,059 / 1,497 cartons), and 24-Bottle 300ml Carton [IK300-T] ($10,849 / 1,795 cartons), paired with high-ticket Hydrogen Water [HG270] ($71.14/carton).",
+            "Step 3 – 133 GMV Max Campaigns & Video + LIVE Content Scaling: Dynamically reallocated budget using content attribution telemetry: In Sep, scaled Video (36.3% GMV = $5,592) & Product Cards (33.2% GMV = $5,112) to grow TikTok Shop +82% MoM to $11,464; in Oct, cut ad spend by 19.8% while growing ad revenue to $5,890 at a peak 12.63x storewide ROAS (Flagship campaign …916625 hit 22.19x ROAS); in Nov, scaled Livestream to 46.2% of total GMV ($2,779 in 18 days).",
+            "Step 4 – Deep Unit Economics (AOV, CLV, CAC, CRR, PF, TBP) & Returning Cohort Retention: Tracked 4,149 unique buyers in real time: Returning buyers (466 customers, CRR peaking at 20.7% in Aug with a 7.5-day repeat purchase cycle) spent $27.38/buyer (+70.8% higher than new buyers at $16.03) and placed 2.71 orders/buyer, driving a 34.8x CLV/CAC ratio ($19.49 CLV vs. $0.56 CAC)."
+          ],
+          "results": [
+            {
+              "val": "$81.4K",
+              "label": "6-Month Gross GMV ($71.8K Net Revenue)"
+            },
+            {
+              "val": "7,777",
+              "label": "Orders (9,949 Cartons/Units • 117 SKUs)"
+            },
+            {
+              "val": "12.63x",
+              "label": "Peak Monthly GMV Max ROAS ($0.77 CPA)"
+            },
+            {
+              "val": "34.8x",
+              "label": "CLV / CAC Ratio ($19.49 CLV • $0.56 CAC)"
+            }
+          ],
+          "dashboardAnalysis": {
+            "title": "5-Layer E-Commerce BI Dashboard (Starline) Architecture & Deep Metrics (Jun – Nov 2026)",
+            "subtitle": "Custom BI platform auto-syncing every 20s via TikTok Shop API, TikTok Analytics API & Shopee Open API with daily 17:00 warehouse cutoff logic.",
+            "unitEconomics": [
+              {
+                "code": "AOV",
+                "val": "$10.65",
+                "sub": "Aug Peak: $12.59 (314,655 VND)"
+              },
+              {
+                "code": "CLV",
+                "val": "$19.49",
+                "sub": "Aug Peak: $19.94 (487,366 VND)"
+              },
+              {
+                "code": "CAC",
+                "val": "$0.56",
+                "sub": "Aug Peak: $0.16 ($2.32K Ads ÷ 4,149 Buyers)"
+              },
+              {
+                "code": "CLV / CAC",
+                "val": "34.8x",
+                "sub": "Unit profitability per acquired customer"
+              },
+              {
+                "code": "CRR & Cohort",
+                "val": "+70.8%",
+                "sub": "Returning spend $27.38 (2.71 orders) vs $16.03"
+              },
+              {
+                "code": "PF & TBP",
+                "val": "1.62x",
+                "sub": "Avg 28.1d repeat cycle (Aug Peak: 7.5 days)"
+              }
+            ],
+            "layers": [
+              {
+                "name": "Layer 1 – Executive GMV, Net Revenue & Content Attribution (Overview)",
+                "detail": "Real-time tracking of Gross GMV ($81,406 / 2.035B VND), Net Revenue excluding cancellations ($71,799 / 1.795B VND), platform split (TikTok Shop 52% = $37.06K vs. Shopee 48% = $34.74K), and content attribution across LIVE (46.2% GMV in Nov), Video (36.3% GMV in Sep), and Product Cards (33.2% GMV), segmented by Seller-owned vs. Affiliate traffic."
+              },
+              {
+                "name": "Layer 2 – Unit Economics Engine & New vs. Returning Cohort Matrix (Customers)",
+                "detail": "Automated computation of 6 core unit economics metrics across 4,149 unique customers: AOV ($10.65), CLV ($19.49), CAC ($0.56), CRR (11.2% cumulative; 20.7% peak in Aug with 222/1,074 repeat buyers), PF (1.62 orders/buyer), and TBP (28.1 days across 1,166 repeat buyers). Cohort analysis proved returning buyers generate +70.8% higher revenue per customer ($27.38 vs. $16.03)."
+              },
+              {
+                "name": "Layer 3 – 117-SKU Velocity Matrix & Cancellation Diagnostics (Products)",
+                "detail": "Tracks 9,949 cartons/units sold (Avg unit price $7.22). Top revenue drivers: #1 24x450ml Carton [IK450-T] ($18,926 • 2,611 cartons • 1,977 orders); #2 12x1250ml Carton [IK1250-T] ($13,168 • 1,682 cartons); #3 20x680ml Carton [IK680-T] ($13,059 • 1,497 cartons); #4 24x300ml Carton [IK300-T] ($10,849 • 1,795 cartons); plus high-ticket Hydrogen Water [HG270] ($2,138 at $71.14/carton)."
+              },
+              {
+                "name": "Layer 4 – Full-Funnel TikTok Analytics & 133 GMV Max Campaigns (Marketing)",
+                "detail": "Syncs TikTok Analytics API funnel: Product Impressions (577,507 in Oct) → Page Views (14,103) → Buyers. Tracks 133 GMV Max campaigns: $2,320 total spend generated $19,518 in ad revenue (2,087 orders, 8.41x avg ROAS), sustaining 10.00x–12.63x storewide ROAS from Aug–Oct. Flagship campaign …916625 achieved 22.19x ROAS (Oct) & 21.59x ROAS (Nov, $0.44 CPA); campaign …680977 generated $4,863 (578 orders, 11.13x ROAS)."
+              },
+              {
+                "name": "Layer 5 – Real-Time Payout Reconciliation & Cancel Reason Auditing (Orders)",
+                "detail": "Granular tracking of 7,777 orders under a daily 17:00 warehouse cutoff, reconciling gross order value against settled wallet payouts, maintaining a low 5.4% post-shipment return rate (385/7,124 orders), and categorizing cancellation triggers to optimize shipping fee subsidies."
+              }
+            ],
+            "monthlyHeaders": [
+              "Month",
+              "Gross GMV",
+              "Net Revenue",
+              "Orders",
+              "AOV",
+              "Channel Split",
+              "Key Growth & ROAS Highlight"
+            ],
+            "monthlyRows": [
+              [
+                "Jun 2026",
+                "$11.97K",
+                "$10.34K",
+                "1,196",
+                "$9.93",
+                "Shopee 92% · TikTok 8%",
+                "Shopee Mall baseline foundation ($9.50K net)"
+              ],
+              [
+                "Jul 2026",
+                "$15.35K",
+                "$13.02K",
+                "1,354",
+                "$11.30",
+                "Shopee 76% · TikTok 24%",
+                "GMV +28.3% MoM; TikTok scaled 3.6x to $3.08K"
+              ],
+              [
+                "Aug 2026",
+                "$19.76K",
+                "$16.99K",
+                "1,544",
+                "$12.59",
+                "Shopee 63% · TikTok 37%",
+                "Peak GMV & AOV; 20.7% CRR, $0.16 CAC, 11.73x ROAS"
+              ],
+              [
+                "Sep 2026",
+                "$17.23K",
+                "$15.41K",
+                "1,833",
+                "$9.79",
+                "TikTok 74% · Shopee 26%",
+                "Peak 1,833 orders; TikTok +82% MoM ($11.46K), Video 36.3%"
+              ],
+              [
+                "Oct 2026",
+                "$11.00K",
+                "$10.02K",
+                "1,171",
+                "$9.84",
+                "TikTok 92% · Shopee 8%",
+                "Cut ad spend 19.8% while hitting peak 12.63x storewide ROAS"
+              ],
+              [
+                "Nov (18d)",
+                "$6.10K",
+                "$6.02K",
+                "679",
+                "$9.90",
+                "TikTok 87% · Shopee 13%",
+                "GMV ▲61.3% PoP; LIVE drove 46.2% GMV; Campaign 21.59x ROAS"
+              ]
+            ]
+          },
+          "learnings": [
+            "Building the custom real-time Starline E-Commerce BI Dashboard connected Paid Ads telemetry (ROAS, CPA) directly with deep Unit Economics (CLV/CAC = 34.8x, CRR, TBP) and SKU-level velocity, enabling a confident shift from Shopee (92%) to TikTok Shop (92%) while maximizing net profitability.",
+            "Next Steps: Trigger automated Zalo ZNS refill reminders at Day 25 (just ahead of the 28.1-day average Time Between Purchases) for the 466 repeat customers identified in the dashboard."
+          ],
+          "tags": [
+            "Custom Ecom BI Dashboard",
+            "TikTok Shop GMV Max",
+            "Unit Economics (CLV/CAC)",
+            "Shopee & TikTok Open API",
+            "ROAS 12.63x - 22.19x"
+          ],
+          "desc": "Engineered a custom real-time E-Commerce BI Dashboard (Starline) syncing TikTok Shop & Shopee APIs every 20s; managed $81.4K GMV (7,777 orders, 117 SKUs), 34.8x CLV/CAC, and 12.63x peak GMV Max ROAS.",
+          "shortDesc": "Engineered a custom real-time E-Commerce BI Dashboard (Starline) syncing TikTok Shop & Shopee APIs every 20s; managed $81.4K GMV (7,777 orders, 117 SKUs), 34.8x CLV/CAC, and 12.63x peak GMV Max ROAS."
         },
         {
           "id": "fujiwa-tiktok-shop",

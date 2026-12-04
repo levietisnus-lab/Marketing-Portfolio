@@ -103,10 +103,11 @@
       }
     });
 
-    // Update Hero Avatar Image from data if present
-    const avatarEl = document.querySelector('.avatar-wrapper img');
-    if (avatarEl && dict.hero && dict.hero.avatar) {
-      avatarEl.src = dict.hero.avatar;
+    // Update Hero Avatar Images (classic dark + compact light) from data if present
+    if (dict.hero && dict.hero.avatar) {
+      document.querySelectorAll('.avatar-wrapper img').forEach(avatarEl => {
+        avatarEl.src = dict.hero.avatar;
+      });
     }
 
     // Modal Titles
@@ -126,18 +127,29 @@
 
   // --- 2. RENDER DYNAMIC SECTIONS ---
 
-  // Stats Counters
+  // Stats Counters (WASP Minimalist KPI Strip with Fine-Line Icons)
   function renderStats() {
     const dict = getDict();
     statsStrip.innerHTML = '';
-    dict.hero.stats.forEach(st => {
+    const statIcons = [
+      'ri-funds-box-line',
+      'ri-stack-line',
+      'ri-chat-check-line',
+      'ri-line-chart-line'
+    ];
+    dict.hero.stats.forEach((st, idx) => {
       const item = document.createElement('div');
       item.className = 'stat-item';
       item.innerHTML = `
-        <div class="stat-number">
-          ${st.prefix || ''}<span class="counter" data-target="${st.value}">0</span>${st.suffix}
+        <div class="stat-icon-wasp" aria-hidden="true">
+          <i class="${statIcons[idx] || 'ri-pulse-line'}"></i>
         </div>
-        <div class="stat-label">${st.label}</div>
+        <div class="stat-text-wasp">
+          <div class="stat-number">
+            ${st.prefix || ''}<span class="counter" data-target="${st.value}">0</span>${st.suffix}
+          </div>
+          <div class="stat-label">${st.label}</div>
+        </div>
       `;
       statsStrip.appendChild(item);
     });
@@ -457,6 +469,10 @@
       editorThemeBtn.innerHTML = theme === 'light' ? '<i class="ri-moon-line"></i>' : '<i class="ri-sun-line"></i>';
       editorThemeBtn.setAttribute('title', theme === 'light' ? 'Chuyển sang giao diện Tối' : 'Chuyển sang giao diện Sáng');
     }
+
+    try {
+      window.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme } }));
+    } catch (e) {}
   }
 
   function toggleTheme() {
@@ -477,6 +493,43 @@
     modalBackdrop.setAttribute('data-current-project-id', projectId);
     modalImg.src = project.image;
     modalImg.alt = project.title;
+
+    // Render interactive gallery tabs if project has multiple real data screenshots
+    const modalImageBox = modalImg.closest('.modal-image-box');
+    let galleryBar = modalBackdrop.querySelector('#modal-gallery-bar');
+    if (!galleryBar && modalImageBox && modalImageBox.parentNode) {
+      galleryBar = document.createElement('div');
+      galleryBar.id = 'modal-gallery-bar';
+      galleryBar.className = 'modal-gallery-bar';
+      modalImageBox.parentNode.insertBefore(galleryBar, modalImageBox.nextSibling);
+    }
+    if (galleryBar) {
+      galleryBar.innerHTML = '';
+      if (Array.isArray(project.gallery) && project.gallery.length > 1) {
+        if (modalImageBox) modalImageBox.classList.add('modal-image-box--contain');
+        galleryBar.style.display = 'flex';
+        project.gallery.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'modal-gallery-tab' + (idx === 0 ? ' active' : '');
+          btn.innerHTML = `
+            <img src="${item.src}" alt="${item.label}" class="modal-gallery-thumb">
+            <span>${item.label}</span>
+          `;
+          btn.addEventListener('click', () => {
+            modalImg.src = item.src;
+            modalImg.alt = item.label;
+            galleryBar.querySelectorAll('.modal-gallery-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+          galleryBar.appendChild(btn);
+        });
+      } else {
+        if (modalImageBox) modalImageBox.classList.remove('modal-image-box--contain');
+        galleryBar.style.display = 'none';
+      }
+    }
+
     modalCategory.textContent = dict.projects.filterCategories[project.category] || project.category;
     modalHeroMetric.innerHTML = `<i class="ri-pulse-line"></i> ${project.heroMetric}`;
     modalTitle.textContent = project.title;
@@ -537,6 +590,65 @@
       modalLearningsList.appendChild(li);
     });
     modalLearningsSection.style.display = modalLearningsList.children.length ? '' : 'none';
+
+    // Deep Dashboard Analysis Section (optional field: project.dashboardAnalysis)
+    let dashSection = modalBackdrop.querySelector('#modal-dashboard-analysis-section');
+    if (!dashSection && modalLearningsSection && modalLearningsSection.parentNode) {
+      dashSection = document.createElement('div');
+      dashSection.id = 'modal-dashboard-analysis-section';
+      dashSection.className = 'modal-section modal-dashboard-analysis';
+      modalLearningsSection.parentNode.insertBefore(dashSection, modalLearningsSection);
+    }
+    if (dashSection) {
+      const da = project.dashboardAnalysis;
+      if (da) {
+        dashSection.style.display = '';
+        const ueHtml = (da.unitEconomics || []).map(u => `
+          <div class="da-ue-card">
+            <span class="da-ue-code">${u.code}</span>
+            <strong class="da-ue-val">${u.val}</strong>
+            <span class="da-ue-sub">${u.sub}</span>
+          </div>
+        `).join('');
+
+        const layersHtml = (da.layers || []).map((l, idx) => `
+          <div class="da-layer-card">
+            <div class="da-layer-head">
+              <span class="da-layer-badge">0${idx + 1}</span>
+              <h4 class="da-layer-title">${l.name}</h4>
+            </div>
+            <p class="da-layer-desc">${l.detail}</p>
+          </div>
+        `).join('');
+
+        let tableHtml = '';
+        if (Array.isArray(da.monthlyHeaders) && Array.isArray(da.monthlyRows)) {
+          const ths = da.monthlyHeaders.map(h => `<th>${h}</th>`).join('');
+          const trs = da.monthlyRows.map(row => `
+            <tr>${row.map((cell, ci) => `<td class="${ci === 0 ? 'da-td-month' : ''}">${cell}</td>`).join('')}</tr>
+          `).join('');
+          tableHtml = `
+            <div class="da-table-wrap">
+              <table class="da-table">
+                <thead><tr>${ths}</tr></thead>
+                <tbody>${trs}</tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        dashSection.innerHTML = `
+          <h3><i class="ri-bar-chart-grouped-line"></i> ${da.title || 'Dashboard Deep Analytics'}</h3>
+          ${da.subtitle ? `<p class="da-subtitle">${da.subtitle}</p>` : ''}
+          ${ueHtml ? `<div class="da-ue-grid">${ueHtml}</div>` : ''}
+          ${layersHtml ? `<div class="da-layers-stack">${layersHtml}</div>` : ''}
+          ${tableHtml}
+        `;
+      } else {
+        dashSection.style.display = 'none';
+        dashSection.innerHTML = '';
+      }
+    }
 
     // Tags
     modalTagsRow.innerHTML = '';
@@ -747,11 +859,14 @@
         }
       }
       draw() {
+        const isLight = document.body.classList.contains('light-theme');
+        const rgb = isLight ? '15, 15, 15' : this.color;
+        const alpha = isLight ? Math.min(this.alpha + 0.18, 0.72) : this.alpha;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = `rgba(${this.color}, 0.8)`;
+        ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+        ctx.shadowBlur = isLight ? 0 : 8;
+        ctx.shadowColor = `rgba(${rgb}, 0.8)`;
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -763,22 +878,39 @@
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
+      const isLight = document.body.classList.contains('light-theme');
+      const lineRgb = isLight ? '15, 15, 15' : '0, 242, 254';
 
       // Connect particles with faint lines
       for (let i = 0; i < particles.length; i++) {
+        const p1 = particles[i];
+
+        // Interactive line to mouse cursor when hovering nearby
+        const mdx = mouseX - p1.x;
+        const mdy = mouseY - p1.y;
+        const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+        if (mDist < 150) {
+          const mAlpha = (1 - mDist / 150) * (isLight ? 0.28 : 0.32);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(mouseX, mouseY);
+          ctx.strokeStyle = `rgba(${lineRgb}, ${mAlpha})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+
         for (let j = i + 1; j < particles.length; j++) {
-          const p1 = particles[i];
           const p2 = particles[j];
           const dx = p1.x - p2.x;
           const dy = p1.y - p2.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < 115) {
-            const lineAlpha = (1 - dist / 115) * 0.18;
+            const lineAlpha = (1 - dist / 115) * (isLight ? 0.16 : 0.18);
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(0, 242, 254, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(${lineRgb}, ${lineAlpha})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }

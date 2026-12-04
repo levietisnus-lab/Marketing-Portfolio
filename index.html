@@ -22,11 +22,11 @@
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%2300f2fe'/><text x='50%' y='65%' font-family='sans-serif' font-size='55' font-weight='900' fill='%2307080d' text-anchor='middle'>V</text></svg>">
 
-    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <!-- Google Fonts: Montserrat, Be Vietnam Pro, Outfit & Plus Jakarta Sans (100% Vietnamese Support) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Remix Icon CDN -->
@@ -36,7 +36,7 @@
     <link rel="stylesheet" href="assets/vendor/cropper.min.css">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=20261110b">
+    <link rel="stylesheet" href="css/style.css?v=20261204font1">
 </head>
 
 <body>
@@ -46,6 +46,11 @@
     <div class="glow-orb glow-orb-1"></div>
     <div class="glow-orb glow-orb-2"></div>
     <div class="glow-orb glow-orb-3"></div>
+
+    <!-- Global Full-Viewport 3D Dragonfly Flight & Perch Layer (Light Mode Only) -->
+    <div class="hero-visual hero-dragonfly-wrap" id="dragonfly-global-layer">
+        <div class="hero-dragonfly-stage" id="hero-dragonfly-stage" aria-label="Interactive 3D Dragonfly"></div>
+    </div>
 
     <!-- Cursor Glow Follower -->
     <div class="cursor-glow" id="cursor-glow"></div>
@@ -83,7 +88,7 @@
 
                 <!-- CTA Resume Button -->
                 <a href="#contact" class="btn btn-primary btn-sm" id="nav-cta-btn" data-i18n="nav.cta">
-                    <i class="ri-file-download-line"></i> Tải CV
+                    <i class="ri-file-download-line"></i> Resume
                 </a>
 
                 <!-- Mobile Toggle -->
@@ -98,21 +103,46 @@
     <main class="h-viewport" id="h-viewport">
         <div class="h-track" id="h-track">
 
-            <!-- ==================== HERO SECTION ==================== -->
-            <section class="hero" id="home">
-                <div class="container">
-                    <div class="hero-grid">
+            <!-- ==================== HERO SECTION (WASP 3D X-RAY DRAGONFLY) ==================== -->
+            <section class="hero hero-wasp" id="home">
+                <!-- Technical Blueprint Circuit Lines (WASP-inspired 45° chamfered SVG paths) -->
+                <svg class="hero-blueprint-svg" viewBox="0 0 1440 860" preserveAspectRatio="none" aria-hidden="true">
+                    <!-- Top horizontal datum line -->
+                    <line x1="0" y1="88" x2="1440" y2="88" class="bp-line" />
+                    <!-- Center-right stepped vertical circuit divider framing the 3D Dragonfly -->
+                    <polyline points="720,88 720,515 768,563 928,563" class="bp-line" />
+                    <!-- Lower horizontal rail above bottom edge -->
+                    <line x1="0" y1="734" x2="1440" y2="734" class="bp-line bp-line-soft" />
+                    <!-- Subtle bottom-right stepped trace -->
+                    <polyline points="1095,860 1165,790 1320,790 1358,752 1440,752" class="bp-line bp-line-soft" />
+                    <!-- Upper-left delicate elbow tick -->
+                    <polyline points="0,192 42,192 70,220" class="bp-line bp-line-soft" />
+                    <!-- Micro registration nodes -->
+                    <circle cx="720" cy="88" r="2.5" class="bp-node" />
+                    <circle cx="928" cy="563" r="2.5" class="bp-node" />
+                    <circle cx="720" cy="515" r="2" class="bp-node" />
+                </svg>
+
+                <div class="container hero-wasp-container">
+                    <div class="hero-grid hero-wasp-grid">
                         <div class="hero-content">
-                            <!-- Availability Badge -->
-                            <div class="status-badge">
-                                <span class="pulse-dot"></span>
-                                <span id="hero-badge" data-i18n="hero.badge">Sẵn sàng nhận dự án mới & Hợp tác chiến
-                                    lược</span>
+                            <!-- Compact Portrait Badge + Availability Status (keeps right stage 100% open for 3D Dragonfly) -->
+                            <div class="hero-identity-row">
+                                <div class="avatar-wrapper avatar-compact" title="Lê Đức Việt">
+                                    <img src="assets/images/intern_Marketing__2__cropped_jpg_1791365154973.jpg" alt="Lê Đức Việt Portrait" class="avatar-img">
+                                </div>
+                                <div class="hero-identity-meta">
+                                    <div class="status-badge">
+                                        <span class="pulse-dot"></span>
+                                        <span id="hero-badge" data-i18n="hero.badge">Sẵn sàng nhận dự án mới & Hợp tác chiến lược</span>
+                                    </div>
+                                    <div class="hero-greeting" data-i18n="hero.greeting">Xin chào, mình là</div>
+                                </div>
                             </div>
 
-                            <div class="hero-greeting" data-i18n="hero.greeting">Xin chào, mình là</div>
-                            <h1 class="hero-title">
-                                <span class="gradient-text" id="hero-name" data-i18n="hero.name">Lê Đức Việt</span>
+                            <!-- Geometric Display Headline with Reveal Sweep -->
+                            <h1 class="hero-title hero-reveal-title">
+                                <span class="gradient-text hero-reveal-text" id="hero-name" data-i18n="hero.name">Lê Đức Việt</span>
                             </h1>
 
                             <div class="hero-subrole" id="hero-subrole" data-i18n="hero.subRole">
@@ -123,19 +153,21 @@
                                 2+ năm kinh nghiệm thực chiến vận hành Paid Ads (Meta, TikTok Shop GMV Max), quản lý ngân sách quảng cáo 80 – 400Tr/tháng. Trực tiếp xây dựng phễu lead B2B chốt đại lý, tích hợp AI Chatbot & CRM/Zalo Mini App, và điều phối mạng lưới KOC/Affiliate tối ưu CPL/CAC & ROAS.
                             </p>
 
+                            <!-- Chamfered Sci-Fi CTA Buttons -->
                             <div class="hero-cta">
-                                <a href="#projects" class="btn btn-primary" id="hero-btn-projects"
+                                <a href="#projects" class="btn btn-primary btn-chamfer" id="hero-btn-projects"
                                     data-i18n="hero.btnProjects">
                                     <i class="ri-fire-line"></i> Khám phá dự án
                                 </a>
-                                <a href="#contact" class="btn btn-outline" id="hero-btn-contact"
+                                <a href="#contact" class="btn btn-outline btn-chamfer-outline" id="hero-btn-contact"
                                     data-i18n="hero.btnContact">
                                     <i class="ri-chat-smile-2-line"></i> Liên hệ hợp tác
                                 </a>
                             </div>
                         </div>
 
-                        <div class="hero-visual">
+                        <!-- Right Stage (Dark Mode): Original Classic Avatar & Floating Badges -->
+                        <div class="hero-visual hero-classic-visual">
                             <div class="avatar-wrapper">
                                 <img src="assets/images/intern_Marketing__2__cropped_jpg_1791365154973.jpg" alt="Lê Đức Việt Portrait" class="avatar-img">
 
@@ -162,10 +194,13 @@
                                 </div>
                             </div>
                         </div>
+
+                        <!-- Right Stage (Light Mode): Spacer in Grid + Full-Bleed 3D Dragonfly Canvas -->
+                        <div class="hero-dragonfly-spacer" aria-hidden="true"></div>
                     </div>
 
-                    <!-- Counter Stats Strip -->
-                    <div class="stats-strip" id="stats-strip">
+                    <!-- Minimalist WASP KPI Strip (Fine-Line Icons + Vertical Hairline Dividers) -->
+                    <div class="stats-strip stats-strip-wasp" id="stats-strip">
                         <!-- Rendered dynamically via JS -->
                     </div>
                 </div>
@@ -557,10 +592,12 @@
 
     <!-- Scripts -->
     <script src="assets/vendor/cropper.min.js"></script>
-    <script src="js/data.js?v=20261110b"></script>
-    <script src="js/app.js?v=20261110b"></script>
-    <script src="js/parallax-tabs.js?v=20261110b"></script>
-    <script src="js/editor.js?v=20261110b"></script>
+    <script src="assets/vendor/three.min.js"></script>
+    <script src="js/data.js?v=20261203wasp"></script>
+    <script src="js/app.js?v=20261203mono"></script>
+    <script src="js/parallax-tabs.js?v=20261203perch"></script>
+    <script src="js/hero-dragonfly-3d.js?v=20261204turn1"></script>
+    <script src="js/editor.js?v=20261203wasp"></script>
 </body>
 
 </html>
