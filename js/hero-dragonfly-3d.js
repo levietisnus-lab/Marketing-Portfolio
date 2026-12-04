@@ -1610,7 +1610,8 @@
   const FLIGHT_DURATION_PERCH = 2.65;
   const FLIGHT_DURATION_HOME = 2.25;
   let activeFlightDuration = FLIGHT_DURATION_PERCH;
-  let isPerchHop = false; // True when hopping directly between two perches (e.g. .h-pager <-> About card)
+  let isPerchHop = false; // True when hopping directly between two perches (e.g. .h-pager <-> About/Contact card)
+  let isTurnAroundHop = false; // True only for rightward hops onto .h-pager (NOT About <-> Contact!)
   let shadowFrameTick = 0;
 
   // Live interpolated flight state
@@ -1793,18 +1794,17 @@
   }
 
   // Build ONE pre-computed silky 3D Catmull-Rom flight curve per tab transition (zero per-frame rebuilds!)
-  function buildFlightCurve(start, target, destMode) {
+  function buildFlightCurve(start, target, destMode, useTurnAround) {
     const isNarrow = window.innerWidth <= 1024;
     const xSpan = isNarrow ? 1.6 : 3.0;
 
     if (destMode === 'perch') {
       // Perch -> Perch Hop:
       if (start.scale <= 0.6) {
-        const goingRight = target.x > start.x + 0.6;
-        if (goingRight) {
-          // Rightward Perch Hop (e.g. Contact card -> .h-pager, About card -> .h-pager, Contact -> About):
+        if (useTurnAround) {
+          // Rightward Perch Hop onto .h-pager (Contact -> .h-pager, About -> .h-pager):
           // Lift slightly forward while turning head right -> glide HEAD-FIRST rightward -> wrap gently past right edge
-          // while turning head back front-left -> settle cleanly onto perch! (ZERO backward / tail-first flight!)
+          // while turning head back front-left -> settle cleanly onto .h-pager! (ZERO backward / tail-first flight!)
           const goingDown = target.y < start.y;
           return new THREE.CatmullRomCurve3([
             new THREE.Vector3(start.x, start.y, start.z),
@@ -1814,12 +1814,13 @@
             new THREE.Vector3(target.x, target.y, target.z)
           ], false, 'centripetal', 0.5);
         }
-        // Leftward Perch Hop (e.g. Bottom-right .h-pager -> About card or Contact card):
-        // Single clean, sweeping 4-point front-left climbing arc (already facing left, ZERO zig-zag!)
+        // Single-direction Perch Hop (About <-> Contact, or .h-pager -> About / Contact):
+        // One smooth direct front-facing arc without turning around!
+        const dxShift = target.x < start.x ? (isNarrow ? 0.65 : 1.15) : (isNarrow ? 0.25 : 0.40);
         return new THREE.CatmullRomCurve3([
           new THREE.Vector3(start.x, start.y, start.z),
-          new THREE.Vector3(start.x - (isNarrow ? 0.65 : 1.15), THREE.MathUtils.lerp(start.y, target.y, 0.36), 1.05),
-          new THREE.Vector3(target.x - (isNarrow ? 0.30 : 0.55), THREE.MathUtils.lerp(start.y, target.y, 0.78), 0.72),
+          new THREE.Vector3(THREE.MathUtils.lerp(start.x, target.x, 0.32) - dxShift * 0.6, THREE.MathUtils.lerp(start.y, target.y, 0.36), 1.02),
+          new THREE.Vector3(THREE.MathUtils.lerp(start.x, target.x, 0.72) - dxShift * 0.4, THREE.MathUtils.lerp(start.y, target.y, 0.76), 0.72),
           new THREE.Vector3(target.x, target.y, target.z)
         ], false, 'centripetal', 0.5);
       }
@@ -1888,6 +1889,7 @@
 
   function beginFlightToTab(tabId, immediate) {
     const prevMode = currentMode;
+    const prevTabId = activeTabId;
     activeTabId = tabId || 'home';
     // Use layout-exact resting coordinates when flying (ignores .h-panel, --depth parallax & hCardIn translates!)
     const tgt = getTargetTransform(activeTabId, !immediate);
@@ -1941,11 +1943,14 @@
 
     // Pre-build ONE smooth centripetal Catmull-Rom curve for the entire flight!
     isPerchHop = (currentMode === 'perch' && flightStart.scale <= 0.6);
-    const isRightwardHop = isPerchHop && (tgt.x > flightStart.x + 0.6);
-    activeFlightCurve = buildFlightCurve(flightStart, tgt, currentMode);
+    const isAboutContactHop =
+      (prevTabId === 'about' && activeTabId === 'contact') ||
+      (prevTabId === 'contact' && activeTabId === 'about');
+    isTurnAroundHop = isPerchHop && !isAboutContactHop && (tgt.x > flightStart.x + 0.6);
+    activeFlightCurve = buildFlightCurve(flightStart, tgt, currentMode, isTurnAroundHop);
     activeFlightDuration = currentMode === 'home'
       ? FLIGHT_DURATION_HOME
-      : (isRightwardHop ? 2.18 : (isPerchHop ? 1.85 : FLIGHT_DURATION_PERCH));
+      : (isTurnAroundHop ? 2.18 : (isPerchHop ? 1.85 : FLIGHT_DURATION_PERCH));
     _endQuat.setFromEuler(_tmpEuler.set(tgt.rotX, tgt.rotY, tgt.rotZ, 'YXZ'));
 
     flightProgress = 0.0;
@@ -2139,11 +2144,10 @@
         const pRotX = target.rotX + pointer.y * 0.04;
         _endQuat.setFromEuler(_tmpEuler.set(pRotX, pRotY, target.rotZ, 'YXZ'));
 
-        const goingRight = target.x > flightStart.x + 0.6;
         const goingUp = target.y > flightStart.y;
 
-        if (goingRight) {
-          // Rightward Perch Hop (Contact -> .h-pager, About -> .h-pager, Contact -> About):
+        if (isTurnAroundHop) {
+          // Rightward Perch Hop onto .h-pager (Contact -> .h-pager, About -> .h-pager):
           // Smooth front-facing head turn (-58° -> +64° head-first right cruise -> smoothly turn back -58° to land!)
           // Uses exact C2 flat-top envelope (0 value & 0 slope at takeoff AND touchdown -> ZERO stutter, ZERO backward slide!)
           const turnIn = smootherstep(clamp01(p / 0.34));
