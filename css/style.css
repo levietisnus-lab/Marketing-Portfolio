@@ -4695,3 +4695,718 @@ body.light-theme .hero-wasp .stats-strip-wasp .stat-label {
     display: none !important;
   }
 }
+
+/* ============================================================================
+   RADIAL FANNING CASE STUDIES WHEEL SHOWCASE (#projects .projects-wheel-stage)
+   One-screen viewport-fitted layout + full-width edge-to-edge fanning turntable!
+   ============================================================================ */
+.projects-section {
+  padding: 5.2rem 0 0.75rem !important;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.projects-section .section-header {
+  margin-bottom: 0.7rem !important;
+}
+
+.projects-section .section-badge {
+  margin-bottom: 0.45rem !important;
+  padding: 0.25rem 0.75rem !important;
+  font-size: 0.7rem !important;
+}
+
+.projects-section .section-title {
+  font-size: clamp(1.6rem, 2.5vw, 2.3rem) !important;
+  margin-bottom: 0.3rem !important;
+  line-height: 1.15 !important;
+}
+
+.projects-section .section-subtitle {
+  font-size: 0.86rem !important;
+  line-height: 1.45 !important;
+  max-width: 660px;
+  margin-bottom: 0 !important;
+}
+
+.projects-section .project-filters {
+  margin-bottom: 0.4rem !important;
+  gap: 0.42rem !important;
+}
+
+.projects-section .project-filters .filter-btn {
+  padding: 0.32rem 0.82rem !important;
+  font-size: 0.75rem !important;
+}
+
+#projects-grid.projects-wheel-stage {
+  position: relative;
+  display: block !important;
+  /* Full-bleed viewport width so outer fanned cards sweep edge-to-edge like the reference video! */
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  /* Fits 100% inside ONE screen across 1366x768 laptop, 1440x900, 1080p, AND 27" iMac! */
+  height: clamp(415px, calc(100vh - 275px), 545px);
+  margin-top: 0.15rem;
+  overflow: hidden;
+  user-select: none;
+  cursor: grab;
+  border-radius: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+#projects-grid.projects-wheel-stage.is-wheel-dragging {
+  cursor: grabbing;
+}
+
+.projects-wheel-empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: #525a65;
+  font-weight: 600;
+}
+
+.projects-wheel-empty i {
+  font-size: 2.4rem;
+  color: #111318;
+}
+
+/* Deck anchor centered horizontally; cards fan along circular arc below */
+.projects-wheel-deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Disable generic hCardIn translate animation on radial wheel cards so transforms stay exact */
+.h-panel.is-entering #projects-grid.projects-wheel-stage .project-card {
+  animation: none !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
+  position: absolute;
+  top: 44px;
+  left: 50%;
+  width: 262px;
+  height: 342px;
+  margin-left: -131px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 22px !important;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  cursor: pointer;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, filter 0.35s ease;
+  filter: saturate(0.88);
+}
+
+/* Alternating Editorial Card Tones for crisp visual separation across the fanned deck */
+body.light-theme #projects-grid.projects-wheel-stage .project-card.card-tone-light {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(15, 17, 21, 0.14) !important;
+  box-shadow: 0 22px 48px -18px rgba(15, 17, 21, 0.18), 0 4px 14px rgba(15, 17, 21, 0.06) !important;
+  color: #0f1115 !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-card.card-tone-slate {
+  background: #f1f4f8 !important;
+  border: 1.5px solid rgba(15, 17, 21, 0.16) !important;
+  box-shadow: 0 22px 48px -18px rgba(15, 17, 21, 0.20), 0 4px 14px rgba(15, 17, 21, 0.08) !important;
+  color: #0f1115 !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-card.card-tone-dark {
+  background: #101216 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 26px 54px -16px rgba(10, 12, 18, 0.42), 0 6px 18px rgba(10, 12, 18, 0.22) !important;
+  color: #f8fafc !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card.is-wheel-active {
+  filter: saturate(1.02);
+  border-width: 2px !important;
+  border-color: #0a0a0a !important;
+  box-shadow: 0 34px 70px -18px rgba(10, 12, 18, 0.34), 0 10px 24px -6px rgba(10, 12, 18, 0.14) !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-card.card-tone-dark.is-wheel-active {
+  border-color: #101216 !important;
+  box-shadow: 0 36px 74px -16px rgba(10, 12, 18, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.18) inset !important;
+}
+
+/* Override generic light-theme card hover so wheel transform & tone stay intact */
+body.light-theme #projects-grid.projects-wheel-stage .project-card.card-tone-light:hover {
+  background: #ffffff !important;
+  border-color: #0a0a0a !important;
+  box-shadow: 0 30px 62px -16px rgba(10, 12, 18, 0.28) !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-card.card-tone-slate:hover {
+  background: #f1f4f8 !important;
+  border-color: #0a0a0a !important;
+  box-shadow: 0 30px 62px -16px rgba(10, 12, 18, 0.28) !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-card.card-tone-dark:hover {
+  background: #101216 !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 36px 72px -16px rgba(10, 12, 18, 0.54) !important;
+}
+
+/* Poster Top Media */
+#projects-grid.projects-wheel-stage .project-media {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #e5e8ee;
+}
+
+#projects-grid.projects-wheel-stage .card-tone-dark .project-media {
+  background: #181c24;
+}
+
+#projects-grid.projects-wheel-stage .project-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#projects-grid.projects-wheel-stage .wheel-card.is-wheel-active:hover .project-media img {
+  transform: scale(1.06);
+}
+
+.wheel-card-index {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(16, 18, 22, 0.78);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+#projects-grid.projects-wheel-stage .project-overlay {
+  position: absolute;
+  inset: auto 10px 10px 10px;
+  padding: 0;
+  background: none !important;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-hero-metric {
+  font-family: var(--font-heading);
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 0.22rem 0.56rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #0a0a0a !important;
+  border: 1px solid rgba(10, 10, 10, 0.14) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Bottom Editorial Content Plate */
+#projects-grid.projects-wheel-stage .project-content {
+  padding: 0.95rem 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.42rem;
+}
+
+#projects-grid.projects-wheel-stage .project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-category {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4b5563 !important;
+  background: rgba(15, 17, 21, 0.06) !important;
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 62%;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark .project-category {
+  color: #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-client {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6b7280 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark .project-client {
+  color: #9ca3af !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-title {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.28;
+  color: #0a0a0a !important;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark .project-title {
+  color: #ffffff !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .project-highlight {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #525a65 !important;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark .project-highlight {
+  color: #cbd5e1 !important;
+}
+
+#projects-grid.projects-wheel-stage .project-footer {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(15, 17, 21, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#projects-grid.projects-wheel-stage .card-tone-dark .project-footer {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .view-detail-link {
+  font-family: var(--font-heading);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  color: #0a0a0a !important;
+  background: rgba(15, 17, 21, 0.06);
+  transition: all 0.25s ease;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark .view-detail-link {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .wheel-card.is-wheel-active .view-detail-link {
+  background: #0a0a0a !important;
+  color: #ffffff !important;
+}
+
+body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-active .view-detail-link {
+  background: #ffffff !important;
+  color: #0a0a0a !important;
+}
+
+/* Bottom Massive Panoramic Rotating Dial Horizon (1900px diameter -> wide sweeping edge-to-edge curve!) */
+.wheel-dial-hub {
+  position: absolute;
+  left: 50%;
+  bottom: -1768px;
+  transform: translateX(-50%);
+  width: 1900px;
+  height: 1900px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid rgba(15, 17, 21, 0.13);
+  box-shadow: 0 -18px 54px -14px rgba(15, 17, 21, 0.12), inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(12px);
+  z-index: 80;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.wheel-dial-ring {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.wheel-dial-ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wheel-dial-svg-text {
+  font-family: var(--font-heading);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4.2px;
+  fill: rgba(15, 17, 21, 0.36);
+  text-transform: uppercase;
+}
+
+.wheel-dial-core {
+  position: relative;
+  z-index: 2;
+  margin-top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-width: 620px;
+  padding: 0 1rem;
+}
+
+.wheel-dial-pointer {
+  position: absolute;
+  top: -67px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 10px solid #0a0a0a;
+}
+
+.wheel-dial-meta-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.wheel-dial-index {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #525a65;
+  flex-shrink: 0;
+}
+
+.wheel-dial-sep {
+  color: #9ca3af;
+  font-weight: 700;
+}
+
+.wheel-dial-name {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 480px;
+}
+
+.wheel-dial-hint {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* Minimalist Left / Right Turntable Controls */
+.wheel-nav-btn {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 90;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #0a0a0a;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a0a0a;
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(10, 12, 18, 0.12);
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, opacity 0.22s ease;
+}
+
+.wheel-nav-prev {
+  left: clamp(16px, 3vw, 48px);
+}
+
+.wheel-nav-next {
+  right: clamp(16px, 3vw, 48px);
+}
+
+/* Compact Laptop Screen Optimization (e.g. 1366x768, 1280x720, 1440x800):
+   Guarantees Header + Filters + Full Upright Card + Rotating Dial Hub fit 100% on ONE screen! */
+@media (max-height: 830px) and (min-width: 601px) {
+  .projects-section {
+    padding: 4.7rem 0 0.4rem !important;
+  }
+
+  .projects-section .section-header {
+    margin-bottom: 0.45rem !important;
+  }
+
+  .projects-section .section-subtitle {
+    display: none;
+  }
+
+  .projects-section .project-filters {
+    margin-bottom: 0.25rem !important;
+  }
+
+  #projects-grid.projects-wheel-stage {
+    height: clamp(385px, calc(100vh - 210px), 475px);
+  }
+
+  body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
+    top: 34px;
+    width: 236px;
+    height: 306px;
+    margin-left: -118px;
+    border-radius: 20px !important;
+  }
+
+  #projects-grid.projects-wheel-stage .project-media {
+    height: 136px;
+  }
+
+  #projects-grid.projects-wheel-stage .project-content {
+    padding: 0.75rem 0.92rem 0.8rem;
+    gap: 0.32rem;
+  }
+
+  body.light-theme #projects-grid.projects-wheel-stage .project-title {
+    font-size: 0.88rem;
+  }
+
+  body.light-theme #projects-grid.projects-wheel-stage .project-highlight {
+    font-size: 0.73rem;
+  }
+
+  .wheel-dial-hub {
+    bottom: -1784px;
+    width: 1900px;
+    height: 1900px;
+  }
+
+  .wheel-dial-core {
+    margin-top: 48px;
+  }
+
+  .wheel-dial-pointer {
+    top: -59px;
+  }
+}
+
+/* 1366x768 Windows Laptop Chrome Viewport Optimization (~600-720px inner height):
+   Fits Title + Filter Pills + Full Fanned Wheel + Wide Sweeping Dial Arc 100% on ONE screen! */
+@media (max-height: 720px) and (min-width: 601px) {
+  .projects-section {
+    padding: 4.35rem 0 0.25rem !important;
+    min-height: 0 !important;
+  }
+
+  .projects-section .section-header {
+    margin-bottom: 0.3rem !important;
+  }
+
+  .projects-section .section-badge,
+  .projects-section .section-subtitle {
+    display: none !important;
+  }
+
+  .projects-section .section-title {
+    font-size: 1.42rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .projects-section .project-filters {
+    margin-bottom: 0.2rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .projects-section .project-filters .filter-btn {
+    padding: 0.26rem 0.68rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  #projects-grid.projects-wheel-stage {
+    height: clamp(360px, calc(100vh - 165px), 445px);
+  }
+
+  body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
+    top: 26px;
+    width: 222px;
+    height: 282px;
+    margin-left: -111px;
+    border-radius: 18px !important;
+  }
+
+  #projects-grid.projects-wheel-stage .project-media {
+    height: 122px;
+  }
+
+  #projects-grid.projects-wheel-stage .project-content {
+    padding: 0.65rem 0.85rem 0.7rem;
+    gap: 0.26rem;
+  }
+
+  body.light-theme #projects-grid.projects-wheel-stage .project-title {
+    font-size: 0.84rem;
+    line-height: 1.24;
+  }
+
+  body.light-theme #projects-grid.projects-wheel-stage .project-highlight {
+    font-size: 0.71rem;
+    -webkit-line-clamp: 1;
+  }
+
+  .wheel-dial-hub {
+    bottom: -1802px;
+    width: 1900px;
+    height: 1900px;
+  }
+
+  .wheel-dial-core {
+    margin-top: 42px;
+  }
+
+  .wheel-dial-pointer {
+    top: -53px;
+  }
+}
+
+.wheel-nav-btn:hover:not(:disabled) {
+  background: #0a0a0a;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.wheel-nav-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* Responsive Radial Wheel Adjustments */
+@media (max-width: 1024px) {
+  #projects-grid.projects-wheel-stage {
+    height: 510px;
+  }
+
+  body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
+    top: 56px;
+    width: 248px;
+    height: 336px;
+    margin-left: -124px;
+  }
+
+  #projects-grid.projects-wheel-stage .project-media {
+    height: 156px;
+  }
+
+  .wheel-dial-hub {
+    bottom: -1380px;
+    width: 1480px;
+    height: 1480px;
+  }
+}
+
+@media (max-width: 600px) {
+  #projects-grid.projects-wheel-stage {
+    height: 480px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
+    top: 46px;
+    width: 232px;
+    height: 320px;
+    margin-left: -116px;
+  }
+
+  #projects-grid.projects-wheel-stage .project-media {
+    height: 145px;
+  }
+
+  .wheel-nav-btn {
+    width: 36px;
+    height: 36px;
+    top: 40%;
+  }
+
+  .wheel-nav-prev { left: 4px; }
+  .wheel-nav-next { right: 4px; }
+
+  .wheel-dial-hub {
+    bottom: -890px;
+    width: 980px;
+    height: 980px;
+  }
+
+  .wheel-dial-name {
+    max-width: 240px;
+    font-size: 0.78rem;
+  }
+}

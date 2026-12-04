@@ -269,53 +269,419 @@
     return targetAliases.some(alias => projCatNorm === alias || projCatNorm.includes(alias) || alias.includes(projCatNorm));
   }
 
-  // Projects Grid
+  // Projects Radial Fanning Card Wheel Showcase (Continuous 60fps Editorial Turntable!)
+  const wheelState = {
+    pos: 0,
+    target: 0,
+    vel: 0,
+    mode: 'cruise', // 'cruise' (continuous slow spin like video!) | 'snap' (spring to chosen card)
+    cruiseSpeed: 0.28, // Cards per second in continuous auto-rotation
+    lastFrameTime: 0,
+    count: 0,
+    projects: [],
+    cards: [],
+    rafId: null,
+    resumeTimer: null,
+    hoveredCard: null,
+    isDragging: false,
+    dragMoved: false,
+    dragStartX: 0,
+    dragLastX: 0,
+    dragLastTime: 0,
+    dragVelocity: 0,
+    dialRingEl: null,
+    dialIndexEl: null,
+    dialNameEl: null,
+    dialHintEl: null,
+    prevBtn: null,
+    nextBtn: null,
+    eventsBound: false
+  };
+
+  function getWheelMetrics() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (w <= 600) {
+      return { radius: 680, stepDeg: 17, liftY: 16 };
+    }
+    if (h <= 720) {
+      return { radius: 1260, stepDeg: 13.0, liftY: 18 };
+    }
+    if (h <= 840 || w <= 1200) {
+      return { radius: 1360, stepDeg: 13.0, liftY: 22 };
+    }
+    return { radius: 1540, stepDeg: 12.5, liftY: 28 };
+  }
+
+  function isProjectsTabVisible() {
+    if (document.hidden) return false;
+    if (document.body.classList.contains('editor-mode-active')) return false;
+    const modal = document.getElementById('case-study-modal');
+    if (modal && modal.classList.contains('open')) return false;
+    const sec = document.getElementById('projects');
+    if (sec && document.body.classList.contains('h-mode') && !sec.classList.contains('is-active')) {
+      return false;
+    }
+    return true;
+  }
+
+  function clearWheelResumeTimer() {
+    if (wheelState.resumeTimer) {
+      clearTimeout(wheelState.resumeTimer);
+      wheelState.resumeTimer = null;
+    }
+  }
+
+  function scheduleWheelCruise(delayMs) {
+    clearWheelResumeTimer();
+    if (wheelState.count <= 1) return;
+    wheelState.resumeTimer = setTimeout(() => {
+      if (!wheelState.isDragging && !wheelState.hoveredCard) {
+        wheelState.mode = 'cruise';
+        wheelState.lastFrameTime = performance.now();
+        wakeWheel();
+      }
+    }, delayMs !== undefined ? delayMs : 1600);
+  }
+
+  function wrapWheelIndex(idx, n) {
+    if (n <= 0) return 0;
+    return ((idx % n) + n) % n;
+  }
+
+  function shortestWheelDelta(cardIdx, pos, n) {
+    if (n < 4) return cardIdx - pos;
+    const d = cardIdx - pos;
+    // True mathematical positive modulo so infinite spinning in either direction (+/- 1000 turns) never glitches!
+    return ((((d + n * 0.5) % n) + n) % n) - n * 0.5;
+  }
+
+  function updateWheelVisuals() {
+    const n = wheelState.count;
+    if (n === 0) return;
+
+    const { radius, stepDeg, liftY } = getWheelMetrics();
+    const activeIdx = n >= 4
+      ? wrapWheelIndex(Math.round(wheelState.pos), n)
+      : Math.max(0, Math.min(n - 1, Math.round(wheelState.pos)));
+
+    wheelState.cards.forEach((card, i) => {
+      const delta = shortestWheelDelta(i, wheelState.pos, n);
+      const absD = Math.abs(delta);
+      const thetaDeg = delta * stepDeg;
+      const thetaRad = (thetaDeg * Math.PI) / 180;
+
+      const arcX = Math.sin(thetaRad) * radius;
+      const arcY = (1 - Math.cos(thetaRad)) * radius;
+
+      const centerFocus = Math.max(0, 1 - absD);
+      const popY = -liftY * centerFocus * centerFocus;
+      const scale = 0.88 + 0.16 * centerFocus;
+      const zIdx = Math.round(60 - absD * 12);
+
+      // Smoothly hide cards wrapped behind the bottom of the wheel (wide panoramic arc shows 7 cards cleanly!)
+      let opacity = 1;
+      if (absD > 3.15) {
+        opacity = Math.max(0, 1 - (absD - 3.15) / 0.55);
+      }
+
+      card.style.transform = `translate3d(${arcX.toFixed(1)}px, ${(arcY + popY).toFixed(1)}px, 0) rotate(${thetaDeg.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      card.style.zIndex = String(zIdx);
+      card.style.opacity = opacity.toFixed(3);
+      card.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
+      card.classList.toggle('is-wheel-active', i === activeIdx && absD < 0.45);
+    });
+
+    // Rotate the circular dial typography ring in exact lockstep with the card wheel!
+    if (wheelState.dialRingEl) {
+      const ringDeg = -wheelState.pos * stepDeg;
+      wheelState.dialRingEl.style.transform = `rotate(${ringDeg.toFixed(2)}deg)`;
+    }
+
+    // Update fixed 12-o'clock active project readout on the dial hub
+    const activeProj = wheelState.projects[activeIdx];
+    if (activeProj) {
+      if (wheelState.dialIndexEl) {
+        const pad = (v) => String(v).padStart(2, '0');
+        wheelState.dialIndexEl.textContent = `${pad(activeIdx + 1)} / ${pad(n)}`;
+      }
+      if (wheelState.dialNameEl) {
+        wheelState.dialNameEl.textContent = activeProj.client || activeProj.title;
+      }
+    }
+
+    if (wheelState.prevBtn && wheelState.nextBtn) {
+      const disableEnds = n < 4;
+      wheelState.prevBtn.disabled = disableEnds && Math.round(wheelState.target) <= 0;
+      wheelState.nextBtn.disabled = disableEnds && Math.round(wheelState.target) >= n - 1;
+    }
+  }
+
+  function stepWheelPhysics(now) {
+    wheelState.rafId = null;
+    if (wheelState.count === 0) return;
+
+    const ts = now || performance.now();
+    const dt = wheelState.lastFrameTime ? Math.min(0.05, (ts - wheelState.lastFrameTime) / 1000) : 0.016;
+    wheelState.lastFrameTime = ts;
+
+    if (!wheelState.isDragging) {
+      const canCruise = wheelState.mode === 'cruise'
+        && wheelState.count >= 4
+        && !wheelState.hoveredCard
+        && isProjectsTabVisible();
+
+      if (canCruise) {
+        // Continuous silky turntable rotation (visually spinning every frame like the reference video!)
+        wheelState.pos += wheelState.cruiseSpeed * dt;
+        wheelState.target = Math.round(wheelState.pos);
+        wheelState.vel = 0;
+        updateWheelVisuals();
+        wheelState.rafId = requestAnimationFrame(stepWheelPhysics);
+        return;
+      }
+
+      const diff = wheelState.target - wheelState.pos;
+      // Silky cinematic turntable spring when snapping to a selected/hovered card
+      wheelState.vel = wheelState.vel * 0.78 + diff * 0.13;
+      wheelState.pos += wheelState.vel;
+
+      const settled = Math.abs(diff) < 0.0008 && Math.abs(wheelState.vel) < 0.0008;
+      if (settled) {
+        wheelState.pos = wheelState.target;
+        wheelState.vel = 0;
+        updateWheelVisuals();
+        // Keep checking gently while #projects is active in cruise mode (e.g. waiting for modal/hover to end)
+        if (wheelState.mode === 'cruise' && wheelState.count >= 4 && !document.hidden) {
+          wheelState.rafId = requestAnimationFrame(stepWheelPhysics);
+        }
+        return;
+      }
+      wheelState.rafId = requestAnimationFrame(stepWheelPhysics);
+    }
+
+    updateWheelVisuals();
+  }
+
+  function wakeWheel() {
+    if (!wheelState.rafId) {
+      wheelState.lastFrameTime = performance.now();
+      wheelState.rafId = requestAnimationFrame(stepWheelPhysics);
+    }
+  }
+
+  function spinWheelBy(deltaSteps) {
+    const n = wheelState.count;
+    if (n <= 1) return;
+    clearWheelResumeTimer();
+    wheelState.mode = 'snap';
+    if (n >= 4) {
+      wheelState.target = Math.round(wheelState.pos) + deltaSteps;
+    } else {
+      wheelState.target = Math.max(0, Math.min(n - 1, Math.round(wheelState.target) + deltaSteps));
+    }
+    wakeWheel();
+    scheduleWheelCruise(2200);
+  }
+
+  function spinWheelToCard(cardIdx) {
+    const n = wheelState.count;
+    if (n <= 1) return;
+    clearWheelResumeTimer();
+    wheelState.mode = 'snap';
+    const delta = shortestWheelDelta(cardIdx, wheelState.pos, n);
+    wheelState.target = Math.round(wheelState.pos + delta);
+    wakeWheel();
+    scheduleWheelCruise(2200);
+  }
+
+  function bindWheelGlobalEvents() {
+    if (wheelState.eventsBound) return;
+    wheelState.eventsBound = true;
+
+    window.addEventListener('pointermove', (e) => {
+      if (!wheelState.isDragging || wheelState.count <= 1) return;
+      const dx = e.clientX - wheelState.dragLastX;
+      if (Math.abs(e.clientX - wheelState.dragStartX) > 7) {
+        wheelState.dragMoved = true;
+      }
+      const now = performance.now();
+      const dt = Math.max(8, now - wheelState.dragLastTime);
+      const stepPx = window.innerWidth <= 600 ? 185 : 235;
+      const deltaIdx = -dx / stepPx;
+
+      wheelState.pos += deltaIdx;
+      if (wheelState.count < 4) {
+        wheelState.pos = Math.max(-0.28, Math.min(wheelState.count - 0.72, wheelState.pos));
+      }
+      wheelState.dragVelocity = (deltaIdx / dt) * 16;
+      wheelState.dragLastX = e.clientX;
+      wheelState.dragLastTime = now;
+      updateWheelVisuals();
+    }, { passive: true });
+
+    const endDrag = () => {
+      if (!wheelState.isDragging) return;
+      wheelState.isDragging = false;
+      projectsGrid.classList.remove('is-wheel-dragging');
+      const momentum = Math.max(-1.6, Math.min(1.6, wheelState.dragVelocity * 4.5));
+      let snap = Math.round(wheelState.pos + momentum);
+      if (wheelState.count < 4) {
+        snap = Math.max(0, Math.min(wheelState.count - 1, snap));
+      }
+      wheelState.mode = 'snap';
+      wheelState.target = snap;
+      wheelState.vel = wheelState.dragVelocity * 0.5;
+      wakeWheel();
+      scheduleWheelCruise(1800);
+    };
+
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+    window.addEventListener('resize', () => {
+      if (wheelState.count > 0) updateWheelVisuals();
+    });
+    window.addEventListener('portfolio:tabchange', (e) => {
+      if (e.detail && e.detail.id === 'projects') {
+        wheelState.hoveredCard = null;
+        wheelState.mode = 'cruise';
+        updateWheelVisuals();
+        wakeWheel();
+      }
+    });
+  }
+
   function renderProjects() {
     const dict = getDict();
+    if (wheelState.rafId) {
+      cancelAnimationFrame(wheelState.rafId);
+      wheelState.rafId = null;
+    }
+
     projectsGrid.innerHTML = '';
+    projectsGrid.classList.add('projects-wheel-stage');
 
     const filtered = activeFilter === 'all'
       ? dict.projects.list
       : dict.projects.list.filter(p => isProjectMatchingFilter(p, activeFilter, dict.projects.filterCategories));
 
+    wheelState.projects = filtered;
+    wheelState.count = filtered.length;
+    wheelState.cards = [];
+    wheelState.pos = 0;
+    wheelState.target = 0;
+    wheelState.vel = 0;
+    wheelState.mode = 'cruise';
+    wheelState.hoveredCard = null;
+    clearWheelResumeTimer();
+
     if (filtered.length === 0) {
       const emptyItem = document.createElement('div');
-      emptyItem.style.gridColumn = '1 / -1';
-      emptyItem.style.textAlign = 'center';
-      emptyItem.style.padding = '3.5rem 1rem';
-      emptyItem.style.color = 'var(--text-muted)';
+      emptyItem.className = 'projects-wheel-empty';
       emptyItem.innerHTML = `
-        <i class="ri-folder-open-line" style="font-size: 2.5rem; color: var(--cyan); display: block; margin-bottom: 0.75rem;"></i>
-        <p style="font-size: 1.1rem; font-weight: 600;">Không có dự án nào trong mục này</p>
+        <i class="ri-folder-open-line"></i>
+        <p>${currentLang === 'en' ? 'No projects in this category' : 'Không có dự án nào trong mục này'}</p>
       `;
       projectsGrid.appendChild(emptyItem);
       return;
     }
 
-    filtered.forEach(project => {
+    // Trackpad horizontal scroll support without hijacking vertical page scroll
+    let wheelScrollCooldown = 0;
+    projectsGrid.onwheel = (e) => {
+      if (wheelState.count <= 1) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 12) {
+        e.preventDefault();
+        const now = performance.now();
+        if (now - wheelScrollCooldown > 240) {
+          wheelScrollCooldown = now;
+          spinWheelBy(e.deltaX > 0 ? 1 : -1);
+        }
+      }
+    };
+
+    // Do NOT pause on the giant empty 100vw stage! Only pause when cursor hovers directly on an actual card.
+    projectsGrid.onmouseenter = null;
+    projectsGrid.onmouseleave = () => {
+      wheelState.hoveredCard = null;
+      if (!wheelState.isDragging && wheelState.count >= 4) {
+        wheelState.mode = 'cruise';
+        wakeWheel();
+      }
+    };
+
+    // Pointer drag directly on the wheel stage (stops propagation so parallax-tabs horizontal swipe doesn't misfire!)
+    projectsGrid.onpointerdown = (e) => {
+      if (wheelState.count <= 1) return;
+      if (e.target.closest('button, [contenteditable="true"], .editor-img-actions-wrap, .editor-img-btn')) return;
+      e.stopPropagation();
+      clearWheelResumeTimer();
+      wheelState.mode = 'snap';
+      wheelState.isDragging = true;
+      wheelState.dragMoved = false;
+      wheelState.dragStartX = e.clientX;
+      wheelState.dragLastX = e.clientX;
+      wheelState.dragLastTime = performance.now();
+      wheelState.dragVelocity = 0;
+      projectsGrid.classList.add('is-wheel-dragging');
+    };
+    projectsGrid.ontouchstart = (e) => { e.stopPropagation(); };
+    projectsGrid.ontouchend = (e) => { e.stopPropagation(); };
+
+    // Left / Right minimalist triangular edge controls (matches reference video!)
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'wheel-nav-btn wheel-nav-prev';
+    prevBtn.setAttribute('aria-label', currentLang === 'en' ? 'Previous project' : 'Dự án trước');
+    prevBtn.innerHTML = '<i class="ri-arrow-left-s-fill"></i>';
+    prevBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      spinWheelBy(-1);
+    });
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'wheel-nav-btn wheel-nav-next';
+    nextBtn.setAttribute('aria-label', currentLang === 'en' ? 'Next project' : 'Dự án tiếp theo');
+    nextBtn.innerHTML = '<i class="ri-arrow-right-s-fill"></i>';
+    nextBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      spinWheelBy(1);
+    });
+
+    wheelState.prevBtn = prevBtn;
+    wheelState.nextBtn = nextBtn;
+
+    // Deck container where fanned vertical cards orbit around bottom center
+    const deck = document.createElement('div');
+    deck.className = 'projects-wheel-deck';
+
+    // Alternating high-contrast editorial poster tones (matches reference video's crisp card separation!)
+    const cardTones = ['card-tone-light', 'card-tone-dark', 'card-tone-slate', 'card-tone-light', 'card-tone-dark', 'card-tone-slate'];
+
+    filtered.forEach((project, idx) => {
       const card = document.createElement('div');
-      card.className = 'project-card';
+      card.className = `project-card wheel-card ${cardTones[idx % cardTones.length]}`;
       card.setAttribute('data-id', project.id);
 
-      const tagsHtml = project.tags.map(t => `<span class="project-tag">#${t}</span>`).join('');
+      const numStr = String(idx + 1).padStart(2, '0');
+      const catLabel = dict.projects.filterCategories[project.category] || project.category;
 
       card.innerHTML = `
         <div class="project-media">
-          <img src="${project.image}" alt="${project.title}" loading="lazy">
+          <img src="${project.image}" alt="${project.title}" loading="lazy" draggable="false">
+          <span class="wheel-card-index">${numStr}</span>
           <div class="project-overlay">
             <span class="project-hero-metric"><i class="ri-pulse-line"></i> ${project.heroMetric}</span>
           </div>
         </div>
         <div class="project-content">
           <div class="project-meta">
-            <span class="project-category">${dict.projects.filterCategories[project.category] || project.category}</span>
+            <span class="project-category">${catLabel}</span>
             <span class="project-client">${project.client}</span>
           </div>
           <h3 class="project-title">${project.title}</h3>
           <p class="project-highlight">${project.highlight}</p>
-          <div class="project-tags">
-            ${tagsHtml}
-          </div>
           <div class="project-footer">
             <span class="view-detail-link">
               ${dict.projects.viewDetail} <i class="ri-arrow-right-up-line"></i>
@@ -324,34 +690,96 @@
         </div>
       `;
 
+      // Pause rotation smoothly ONLY while cursor is directly hovering over this card (easy clicking!)
+      card.addEventListener('mouseenter', () => {
+        wheelState.hoveredCard = card;
+        wheelState.target = wheelState.pos;
+      });
+      card.addEventListener('mouseleave', () => {
+        if (wheelState.hoveredCard === card) {
+          wheelState.hoveredCard = null;
+          if (!wheelState.isDragging && wheelState.count >= 4) {
+            wheelState.mode = 'cruise';
+            wakeWheel();
+          }
+        }
+      });
+
       card.addEventListener('click', (e) => {
+        if (wheelState.dragMoved) {
+          wheelState.dragMoved = false;
+          return;
+        }
         // Prevent opening modal if user is clicking an editable field or editor action button
         if (e.target.closest('[contenteditable="true"]') ||
             e.target.closest('.editor-img-actions-wrap') ||
             e.target.closest('.editor-img-btn')) {
           return;
         }
-        openCaseStudyModal(project.id);
+
+        const delta = shortestWheelDelta(idx, wheelState.pos, wheelState.count);
+        const clickedCta = !!e.target.closest('.view-detail-link');
+
+        // Clicking centered active card OR clicking "Xem chi tiết" button immediately opens existing modal!
+        if (Math.abs(delta) < 0.35 || clickedCta) {
+          openCaseStudyModal(project.id);
+        } else {
+          // Clicking a side card smoothly rotates it upright into center focus!
+          spinWheelToCard(idx);
+        }
       });
 
-      // 3D Card Tilt Interaction
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -6;
-        const rotateY = ((x - centerX) / centerX) * 6;
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-      });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
-      });
-
-      projectsGrid.appendChild(card);
+      deck.appendChild(card);
+      wheelState.cards.push(card);
     });
+
+    // Bottom massive panoramic sweeping rotating dial horizon (1900px circle -> spans wide edge-to-edge!)
+    const dialHub = document.createElement('div');
+    dialHub.className = 'wheel-dial-hub';
+    const unitText = currentLang === 'en'
+      ? 'CASE STUDIES  •  LE DUC VIET  •  PERFORMANCE & GROWTH  •  '
+      : 'CASE STUDIES  •  LÊ ĐỨC VIỆT  •  PERFORMANCE & GROWTH  •  ';
+    const ringText = unitText.repeat(10);
+
+    dialHub.innerHTML = `
+      <div class="wheel-dial-ring" aria-hidden="true">
+        <svg viewBox="0 0 1900 1900" width="1900" height="1900">
+          <defs>
+            <path id="wheel-dial-text-path" d="M 950, 950 m -924, 0 a 924,924 0 1,1 1848,0 a 924,924 0 1,1 -1848,0" />
+          </defs>
+          <text class="wheel-dial-svg-text">
+            <textPath href="#wheel-dial-text-path" startOffset="0%">${ringText}</textPath>
+          </text>
+        </svg>
+      </div>
+      <div class="wheel-dial-core">
+        <span class="wheel-dial-pointer" aria-hidden="true"></span>
+        <div class="wheel-dial-meta-row">
+          <span class="wheel-dial-index">01 / ${String(filtered.length).padStart(2, '0')}</span>
+          <span class="wheel-dial-sep">·</span>
+          <span class="wheel-dial-name">${filtered[0].client || filtered[0].title}</span>
+        </div>
+      </div>
+    `;
+
+    wheelState.dialRingEl = dialHub.querySelector('.wheel-dial-ring');
+    wheelState.dialIndexEl = dialHub.querySelector('.wheel-dial-index');
+    wheelState.dialNameEl = dialHub.querySelector('.wheel-dial-name');
+    wheelState.dialHintEl = null;
+
+    projectsGrid.appendChild(deck);
+    projectsGrid.appendChild(dialHub);
+    if (filtered.length > 1) {
+      projectsGrid.appendChild(prevBtn);
+      projectsGrid.appendChild(nextBtn);
+    }
+
+    bindWheelGlobalEvents();
+    updateWheelVisuals();
+    if (filtered.length >= 4) {
+      wheelState.mode = 'cruise';
+      wakeWheel();
+    }
 
     try {
       window.dispatchEvent(new CustomEvent('portfolio:rendered'));
