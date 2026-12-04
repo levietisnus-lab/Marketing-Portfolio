@@ -1553,7 +1553,7 @@
   const globalLayer = document.getElementById('dragonfly-global-layer');
 
   // Shared grounded perch configuration on top of the fixed bottom-right .h-pager pill
-  // Used for all tabs from Năng lực cốt lõi (#services) through Liên hệ (#contact)!
+  // Used for Năng lực cốt lõi (#services) through Kinh nghiệm (#journey)!
   const PAGER_PERCH = {
     selector: '.h-pager',
     isFixed: true,
@@ -1564,8 +1564,6 @@
     rotX: 0.22,
     rotY: -1.02,
     rotZ: -0.02,
-    // Compensates bottom-of-viewport camera downward angle so all 6 claws sit flush on the black pill border!
-    footOffset: 2.04,
     shadowOpacity: 0.85
   };
 
@@ -1580,7 +1578,6 @@
       rotX: 0.24,
       rotY: -1.00,
       rotZ: -0.02,
-      footOffset: 1.50,
       shadowOpacity: 0.92
     },
     services: PAGER_PERCH,
@@ -1596,8 +1593,6 @@
       rotX: 0.24,
       rotY: -1.00,
       rotZ: -0.02,
-      // Calibrated for mid-screen vertical perspective so all 6 claws sit flush on the top edge (0px gap!)
-      footOffset: 1.68,
       shadowOpacity: 0.92
     }
   };
@@ -1754,11 +1749,18 @@
           const perchZ = 0.35;
           const wp = screenToWorld(px, py, perchZ);
           const isMobile = window.innerWidth <= 1024;
-          const sc = isMobile ? cfg.scale * 0.85 : cfg.scale;
+          // Normalize perch scale by viewport height (900px reference) so the dragonfly keeps identical
+          // crisp visual size in CSS pixels on 13" laptops, 1080p monitors AND 27" 5K iMacs (never oversized!)
+          const vhScale = THREE.MathUtils.clamp(900 / Math.max(window.innerHeight, 620), 0.56, 1.08);
+          const sc = (isMobile ? cfg.scale * 0.85 : cfg.scale) * vhScale;
+          // Dynamic perspective-exact footOffset from actual screen ndcY so all 6 claws sit flush at 0px
+          // on ANY monitor height and ANY vertical card position!
+          const ndcY = 1 - (py / Math.max(window.innerHeight, 1)) * 2;
+          const footOffset = cfg.footOffset !== undefined ? cfg.footOffset : (1.74 - 0.36 * ndcY);
           return {
             mode: 'perch',
             x: wp.x,
-            y: wp.y + cfg.footOffset * sc,
+            y: wp.y + footOffset * sc,
             z: perchZ,
             surfaceY: wp.y,
             shadowOpacity: cfg.shadowOpacity !== undefined ? cfg.shadowOpacity : 0.92,
@@ -1963,20 +1965,30 @@
       homeScale = 0.72;
       camera.position.set(0, 0, w < 460 ? 16.5 : 14.8);
     } else {
-      const aspectRatio = w / h;
-      homePosX = Math.min(3.15, Math.max(2.35, aspectRatio * 1.72));
-      homePosY = 0.42;
-      homeScale = 1.0;
       camera.position.set(0, 0, 14.5);
+      // Keep Hero dragonfly consistent in visual CSS pixels across 900p laptops, 1080p, 27" iMac & 5K displays!
+      homeScale = THREE.MathUtils.clamp(900 / Math.max(h, 680), 0.48, 1.0);
+      const spacer = document.querySelector('#home .hero-dragonfly-spacer');
+      if (spacer && spacer.offsetWidth > 140) {
+        const sr = getRestingCardRect(spacer);
+        const wp = screenToWorld(sr.left + sr.width * 0.64, sr.top + sr.height * 0.44, 0);
+        homePosX = wp.x;
+        homePosY = wp.y + 0.14 * homeScale;
+      } else {
+        const aspectRatio = w / h;
+        homePosX = Math.min(3.15, Math.max(2.35, aspectRatio * 1.72));
+        homePosY = 0.42;
+      }
     }
 
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
 
-    // Keep shadow planes aligned underneath home hero dragonfly
-    shadowCatcher.position.set(homePosX, homePosY - 2.12, 0);
-    softHaloShadow.position.set(homePosX, homePosY - 2.14, 0);
+    // Keep shadow planes aligned & proportionally scaled underneath home hero dragonfly
+    shadowCatcher.position.set(homePosX, homePosY - 2.12 * homeScale, 0);
+    softHaloShadow.position.set(homePosX, homePosY - 2.14 * homeScale, 0);
+    softHaloShadow.scale.setScalar(homeScale);
   }
   handleResize();
   window.addEventListener('resize', handleResize);

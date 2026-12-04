@@ -4046,6 +4046,39 @@ body.light-theme .h-bg-word {
   display: flex;
 }
 
+/* Full-viewport sticky-footer flex column so tall iMac / 2K / 4K screens never show an empty void below the footer */
+body.h-mode {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.h-mode .h-viewport {
+  flex: 1 0 auto;
+}
+
+body.h-mode .footer {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* On desktop / tall iMac monitors, vertically balance compact tabs (#about, #contact) so cards stay clear below navbar */
+@media (min-width: 1025px) {
+  .h-mode .about-section,
+  .h-mode .contact-section {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    padding-top: 7.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .h-mode .about-section > .container,
+  .h-mode .contact-section > .container {
+    width: 100%;
+  }
+}
+
 /* Leave room under the footer so the fixed pager never covers "back to top" */
 .h-mode .footer {
   padding-bottom: 5.5rem;
