@@ -40,6 +40,8 @@
 
   let current = -1;
   let enterTimer = null;
+  let vSlideTimer = null;
+  const reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
 
   document.body.classList.add('h-mode');
   panels.forEach(panel => {
@@ -81,12 +83,93 @@
     enterTimer = setTimeout(() => panel.classList.remove('is-entering'), ENTER_MS);
   }
 
+  function clearVerticalSlideClasses(silentCommit) {
+    clearTimeout(vSlideTimer);
+    vSlideTimer = null;
+    const leaving = silentCommit ? panels.filter(p => p.classList.contains('h-v-leave')) : [];
+    leaving.forEach(p => p.classList.add('h-skip'));
+    panels.forEach(p => {
+      p.classList.remove('h-v-enter-start', 'h-v-enter', 'h-v-leave');
+    });
+    if (leaving.length) {
+      void track.offsetWidth; // snap leaving panels silently off-screen (zero ghost flash!)
+      leaving.forEach(p => p.classList.remove('h-skip'));
+    }
+  }
+
   function goTo(index, opts = {}) {
     const { animate = true, updateHash = true } = opts;
     index = Math.max(0, Math.min(panels.length - 1, index));
     if (index === current) return;
 
     const previous = current;
+    const id = ids[index];
+    const reduced = reducedMotionQuery && reducedMotionQuery.matches;
+    const useVerticalToCase = animate && previous >= 0 && id === 'projects' && !reduced;
+
+    clearVerticalSlideClasses(true);
+
+    if (useVerticalToCase) {
+      const incoming = panels[index];
+      const outgoing = panels[previous];
+
+      // 1. Place #projects right below the viewport with transition disabled (bottom -> top start pose)
+      incoming.classList.add('h-v-enter-start');
+      panels.forEach((panel, i) => {
+        if (i !== index && i !== previous) {
+          panel.classList.add('h-skip');
+          panel.classList.remove('is-active');
+          panel.classList.toggle('is-prev', i < index);
+          panel.classList.toggle('is-next', i > index);
+          panel.style.setProperty('--offset', i - index);
+          panel.inert = true;
+          panel.setAttribute('aria-hidden', 'true');
+        }
+      });
+      void incoming.offsetWidth; // flush start position below viewport
+
+      // 2. Now animate BOTH outgoing (recedes gently upward) & incoming #projects (slides smoothly bottom -> top!)
+      current = index;
+      document.documentElement.style.setProperty('--h-index', index);
+      incoming.classList.remove('h-v-enter-start', 'h-skip', 'is-prev', 'is-next');
+      incoming.classList.add('is-active', 'h-v-enter');
+      incoming.style.setProperty('--offset', 0);
+      incoming.inert = false;
+      incoming.setAttribute('aria-hidden', 'false');
+
+      if (outgoing) {
+        outgoing.classList.remove('is-active', 'h-skip');
+        outgoing.classList.toggle('is-prev', previous < index);
+        outgoing.classList.toggle('is-next', previous > index);
+        outgoing.classList.add('h-v-leave');
+        outgoing.style.setProperty('--offset', previous - index);
+        outgoing.inert = true;
+        outgoing.setAttribute('aria-hidden', 'true');
+      }
+
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      if (countEl) countEl.textContent = `${pad(index + 1)} / ${pad(panels.length)}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.disabled = index === panels.length - 1;
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+      if (updateHash && location.hash !== `#${id}`) {
+        history.pushState(null, '', `#${id}`);
+      }
+
+      try {
+        window.dispatchEvent(new CustomEvent('portfolio:tabchange', { detail: { index, id } }));
+      } catch (e) { }
+
+      syncHeight();
+      updateScrollVar();
+      if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+      playEntrance(incoming);
+
+      vSlideTimer = setTimeout(() => clearVerticalSlideClasses(true), 1150);
+      return;
+    }
+
+    // Standard original horizontal parallax slide for ALL other tab transitions (100% untouched!)
     if (!animate) document.body.classList.add('h-no-anim');
 
     current = index;
@@ -106,7 +189,6 @@
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === panels.length - 1;
 
-    const id = ids[index];
     navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
     if (updateHash && location.hash !== `#${id}`) {
       history.pushState(null, '', `#${id}`);
@@ -114,7 +196,7 @@
 
     try {
       window.dispatchEvent(new CustomEvent('portfolio:tabchange', { detail: { index, id } }));
-    } catch (e) {}
+    } catch (e) { }
 
     syncHeight();
     updateScrollVar();

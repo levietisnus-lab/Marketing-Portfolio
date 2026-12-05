@@ -1132,12 +1132,13 @@
   });
 
   // --- B. SCULPTED PROTHORAX COLLAR & ARMORED SLANTED SYNTHORAX ---
-  const collarGeom = createLoftedGeometry(16, 24, (u, v) => {
+  // Seamless watertight neck bridge spanning deeply from rear head occiput (z=1.42) into front thorax (z=0.72)
+  const collarGeom = createLoftedGeometry(18, 24, (u, v) => {
     const th = v * Math.PI * 2;
-    const z = 1.20 - u * 0.36;
-    const rad = 0.185 + Math.sin(u * Math.PI) * 0.095;
-    const y = 0.26 - u * 0.04 + Math.sin(th) * rad * 0.88;
-    const x = Math.cos(th) * rad * 1.06;
+    const z = 1.42 - u * 0.70;
+    const rad = 0.21 + Math.sin(u * Math.PI) * 0.075 + u * 0.04;
+    const y = THREE.MathUtils.lerp(0.33, 0.16, u) + Math.sin(th) * rad * 0.86;
+    const x = Math.cos(th) * rad * 1.04;
     return new THREE.Vector3(x, y, z);
   });
   dragonflyBody.add(enableShadows(new THREE.Mesh(collarGeom, gunmetalMat)));
@@ -1187,36 +1188,41 @@
     dragonflyBody.add(sock);
   });
 
-  // --- C. SLEEK 10-SEGMENT ARMORED ABDOMEN (S1-S10 WITH TEXTURED CHEVRONS, RINGS & 3-PART CLASPERS) ---
+  // --- C. SLEEK 10-SEGMENT HIERARCHICAL ARMORED ABDOMEN (100% WATERTIGHT KINEMATIC CHAIN!) ---
+  // Socketed deeply into rear thorax (z = -0.46) with nested telescopic S1->S10->Claspers so segments NEVER detach!
   const abdomenGroup = new THREE.Group();
-  abdomenGroup.position.set(0, 0.12, -0.60);
+  abdomenGroup.position.set(0, 0.13, -0.46);
   dragonflyBody.add(abdomenGroup);
 
   const segProfile = [
-    { len: 0.26, r0: 0.285, r1: 0.255 }, // S1
-    { len: 0.36, r0: 0.265, r1: 0.205 }, // S2 (with lateral auricles)
-    { len: 0.54, r0: 0.175, r1: 0.138 }, // S3 (signature pinched waist!)
-    { len: 0.58, r0: 0.142, r1: 0.148 }, // S4
-    { len: 0.58, r0: 0.148, r1: 0.148 }, // S5
-    { len: 0.56, r0: 0.148, r1: 0.142 }, // S6
-    { len: 0.52, r0: 0.142, r1: 0.136 }, // S7
-    { len: 0.44, r0: 0.136, r1: 0.126 }, // S8
-    { len: 0.34, r0: 0.124, r1: 0.106 }, // S9
-    { len: 0.25, r0: 0.104, r1: 0.074 }  // S10
+    { len: 0.30, r0: 0.295, r1: 0.258 }, // S1 (sockets deeply into rear thorax!)
+    { len: 0.38, r0: 0.262, r1: 0.202 }, // S2 (with lateral auricles)
+    { len: 0.56, r0: 0.195, r1: 0.144 }, // S3 (smooth pinched waist transition)
+    { len: 0.60, r0: 0.146, r1: 0.150 }, // S4
+    { len: 0.60, r0: 0.150, r1: 0.150 }, // S5
+    { len: 0.58, r0: 0.150, r1: 0.144 }, // S6
+    { len: 0.54, r0: 0.144, r1: 0.138 }, // S7
+    { len: 0.46, r0: 0.138, r1: 0.128 }, // S8
+    { len: 0.36, r0: 0.126, r1: 0.108 }, // S9
+    { len: 0.28, r0: 0.106, r1: 0.076 }  // S10
   ];
 
   const tailSegments = [];
-  let curZ = 0;
-  let curY = 0;
+  let parentNode = abdomenGroup;
+  let prevStepZ = 0;
 
   segProfile.forEach((sp, idx) => {
     const pivot = new THREE.Group();
-    pivot.position.set(0, curY, curZ);
+    // Nest each segment inside the previous segment's rear socket (10% telescopic overlap -> 0% gap from any 360° angle!)
+    pivot.position.set(0, idx === 0 ? 0 : -0.005, prevStepZ);
+    const basePitch = idx === 0 ? -0.015 : -0.006;
+    pivot.rotation.x = basePitch;
 
-    const segGeom = createLoftedGeometry(14, 24, (u, v) => {
+    const segGeom = createLoftedGeometry(16, 24, (u, v) => {
       const th = v * Math.PI * 2;
-      const z = -u * sp.len;
-      const lip = 1.0 - Math.pow(Math.abs(u - 0.5) * 2.0, 6.0) * 0.13;
+      // Extend +0.03 forward into parent socket so joint stays 100% solid during bending!
+      const z = 0.03 - u * (sp.len + 0.03);
+      const lip = 1.0 - Math.pow(Math.abs(u - 0.5) * 2.0, 6.0) * 0.08;
       const r = THREE.MathUtils.lerp(sp.r0, sp.r1, u) * lip;
       let x = Math.cos(th) * r * 1.05;
       let y = Math.sin(th) * r * 0.92;
@@ -1230,9 +1236,9 @@
     });
     pivot.add(enableShadows(new THREE.Mesh(segGeom, abdomenMat)));
 
-    // Crisp gunmetal inter-segment articulation ring (breaks specular cleanly between every segment!)
-    const collar = new THREE.Mesh(new THREE.TorusGeometry(sp.r0 * 0.95, 0.017, 8, 24), gunmetalMat);
-    collar.position.set(0, 0, -0.016);
+    // Crisp gunmetal inter-segment articulation ring hugging the exact seam
+    const collar = new THREE.Mesh(new THREE.TorusGeometry(sp.r0 * 0.96, 0.016, 8, 24), gunmetalMat);
+    collar.position.set(0, 0, -0.008);
     pivot.add(collar);
 
     // Subtle lateral auricles on S2
@@ -1245,30 +1251,32 @@
       });
     }
 
-    abdomenGroup.add(pivot);
-    tailSegments.push({ pivot, baseY: curY, baseZ: curZ, idx });
+    parentNode.add(pivot);
+    tailSegments.push({ pivot, basePitch, idx });
 
-    curZ -= sp.len * 0.96;
-    curY -= 0.012 + idx * 0.004;
+    parentNode = pivot;
+    prevStepZ = -sp.len * 0.90;
   });
 
-  // Sculpted 3-Part Anal Appendages (2 Leaf-Shaped Superior Cerci + 1 Central Lower Epiproct)
+  // Sculpted 3-Part Anal Appendages attached DIRECTLY inside S10 (parentNode) so they NEVER float detached!
+  const clasperAnchorZ = -segProfile[segProfile.length - 1].len * 0.86;
   [-1, 1].forEach((side) => {
     const cercusGeom = createLoftedGeometry(12, 12, (u, v) => {
       const th = v * Math.PI * 2;
-      const z = curZ - u * 0.48;
-      const blade = Math.sin(u * Math.PI);
-      const x = side * (0.042 + Math.sin(u * Math.PI * 0.85) * 0.062) + Math.cos(th) * blade * 0.028;
-      const y = curY + 0.02 - u * 0.03 + Math.sin(th) * blade * 0.018;
+      // Starts +0.05 inside S10 tip and tapers gracefully back to a sharp leaf blade
+      const z = clasperAnchorZ + 0.05 - u * 0.50;
+      const blade = Math.sin(Math.pow(u, 0.82) * Math.PI);
+      const x = side * (0.028 + Math.sin(u * Math.PI * 0.85) * 0.056) + Math.cos(th) * (0.016 + blade * 0.022);
+      const y = 0.012 - u * 0.022 + Math.sin(th) * (0.014 + blade * 0.014);
       return new THREE.Vector3(x, y, z);
     });
-    abdomenGroup.add(enableShadows(new THREE.Mesh(cercusGeom, gunmetalMat)));
+    parentNode.add(enableShadows(new THREE.Mesh(cercusGeom, gunmetalMat)));
   });
 
-  const epiproct = new THREE.Mesh(new THREE.ConeGeometry(0.032, 0.28, 8), gunmetalMat);
-  epiproct.position.set(0, curY - 0.03, curZ - 0.14);
-  epiproct.rotation.x = -Math.PI / 2 - 0.12;
-  abdomenGroup.add(epiproct);
+  const epiproct = new THREE.Mesh(new THREE.ConeGeometry(0.030, 0.30, 8), gunmetalMat);
+  epiproct.position.set(0, -0.018, clasperAnchorZ - 0.11);
+  epiproct.rotation.x = -Math.PI / 2 - 0.08;
+  parentNode.add(epiproct);
 
   // --- D. 6 ARMORED RAPTORIAL INSECT LEGS (TWO-TONE TITANIUM + GUNMETAL JOINTS & SPINES) ---
   function createArmoredBone(pA, pB, rA, rB, spinesCount, spineDir, useDarkMat) {
@@ -1552,13 +1560,19 @@
   // ============================================================================
   const globalLayer = document.getElementById('dragonfly-global-layer');
 
+  // Read live fluid root font-size (rem) so 3D dragonfly stays locked 1:1 with vw/vh/rem UI at ANY screen size or zoom!
+  function getRemRatio() {
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    return rootPx / 16;
+  }
+
   // Shared grounded perch configuration on top of the fixed bottom-right .h-pager pill
   // Used for Năng lực cốt lõi (#services) through Kinh nghiệm (#journey)!
   const PAGER_PERCH = {
     selector: '.h-pager',
     isFixed: true,
-    // Center all 6 tarsal claws along the flat top border of the .h-pager pill (tail stays cleanly inside viewport)
-    anchorX: (rect) => rect.left + rect.width * 0.50 + 24,
+    // Center all 6 tarsal claws along the flat top border of the .h-pager pill (scales cleanly in rem!)
+    anchorX: (rect) => rect.left + rect.width * 0.50 + 24 * getRemRatio(),
     anchorY: (rect) => rect.top + 1,
     scale: 0.21,
     rotX: 0.22,
@@ -1571,7 +1585,7 @@
     about: {
       selector: '#about-values .value-card:first-child',
       // Exact grounded landing point on the top-right edge of "Đo lường tận đáy phễu (End-to-End Funnel)"
-      anchorX: (rect) => rect.right - 34,
+      anchorX: (rect) => rect.right - 34 * getRemRatio(),
       anchorY: (rect) => rect.top,
       scale: 0.235,
       // Natural grounded perched pose: all 6 tarsal claws grip flush along the top card rim (0..3px, zero air gap!)
@@ -1587,7 +1601,7 @@
     contact: {
       selector: '#contact .contact-info-card',
       // Grounded perch right on the top-right corner of the white "Thông tin liên hệ trực tiếp" card
-      anchorX: (rect) => rect.right - 34,
+      anchorX: (rect) => rect.right - 34 * getRemRatio(),
       anchorY: (rect) => rect.top,
       scale: 0.245,
       rotX: 0.24,
@@ -1750,9 +1764,9 @@
           const perchZ = 0.35;
           const wp = screenToWorld(px, py, perchZ);
           const isMobile = window.innerWidth <= 1024;
-          // Normalize perch scale by viewport height (900px reference) so the dragonfly keeps identical
-          // crisp visual size in CSS pixels on 13" laptops, 1080p monitors AND 27" 5K iMacs (never oversized!)
-          const vhScale = THREE.MathUtils.clamp(900 / Math.max(window.innerHeight, 620), 0.56, 1.08);
+          // Lock perched 3D size 1:1 with the fluid vw/vh/rem UI across laptops, 5K iMacs & any browser zoom level!
+          const remRatio = getRemRatio();
+          const vhScale = THREE.MathUtils.clamp(remRatio * (900 / Math.max(window.innerHeight, 620)), 0.56, 1.15);
           const sc = (isMobile ? cfg.scale * 0.85 : cfg.scale) * vhScale;
           // Dynamic perspective-exact footOffset from actual screen ndcY so all 6 claws sit flush at 0px
           // on ANY monitor height and ANY vertical card position!
@@ -1971,12 +1985,13 @@
       camera.position.set(0, 0, w < 460 ? 16.5 : 14.8);
     } else {
       camera.position.set(0, 0, 14.5);
-      // Keep Hero dragonfly consistent in visual CSS pixels across 900p laptops, 1080p, 27" iMac & 5K displays!
-      homeScale = THREE.MathUtils.clamp(900 / Math.max(h, 680), 0.48, 1.0);
+      // Lock Hero 3D dragonfly 1:1 with fluid vw/vh/rem typography across all displays & zoom levels!
+      const remRatio = getRemRatio();
+      homeScale = THREE.MathUtils.clamp(remRatio * (900 / Math.max(h, 680)), 0.52, 1.06);
       const spacer = document.querySelector('#home .hero-dragonfly-spacer');
       if (spacer && spacer.offsetWidth > 140) {
         const sr = getRestingCardRect(spacer);
-        const wp = screenToWorld(sr.left + sr.width * 0.64, sr.top + sr.height * 0.44, 0);
+        const wp = screenToWorld(sr.left + sr.width * 0.62, sr.top + sr.height * 0.46, 0);
         homePosX = wp.x;
         homePosY = wp.y + 0.14 * homeScale;
       } else {
@@ -1988,15 +2003,34 @@
 
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
+    // Dynamically update pixelRatio on browser zoom / resize so WebGL backing buffer
+    // stays crisp at native resolution and NEVER overflows GPU max texture limits when zoomed out!
+    const safeDpr = Math.min(window.devicePixelRatio || 1, 2, 3840 / Math.max(w, h, 1));
+    renderer.setPixelRatio(Math.max(safeDpr, 0.25));
     renderer.setSize(w, h, false);
 
     // Keep shadow planes aligned & proportionally scaled underneath home hero dragonfly
     shadowCatcher.position.set(homePosX, homePosY - 2.12 * homeScale, 0);
     softHaloShadow.position.set(homePosX, homePosY - 2.14 * homeScale, 0);
     softHaloShadow.scale.setScalar(homeScale);
+
+    // Re-sync perched target immediately on resize/zoom so dragonfly stays locked on .h-pager / card corner
+    if (currentMode === 'perch' && !activeFlightCurve) {
+      const tgt = getTargetTransform(activeTabId, false);
+      if (tgt.mode === 'perch') {
+        liveState.x = tgt.x;
+        liveState.y = tgt.y;
+        liveState.z = tgt.z;
+        liveState.scale = tgt.scale;
+        if (tgt.surfaceY !== undefined) liveState.surfaceY = tgt.surfaceY;
+      }
+    }
   }
   handleResize();
   window.addEventListener('resize', handleResize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', handleResize);
+  }
 
   function syncTheme() {
     if (document.body.classList.contains('light-theme')) {
@@ -2041,7 +2075,7 @@
   window.addEventListener('pointerdown', (e) => {
     if (!document.body.classList.contains('light-theme')) return;
     if (activeTabId !== 'home') return;
-    if (e.target.closest('a, button, input, textarea, .navbar, .h-pager, .modal-backdrop, .editor-toolbar, .editor-float-btn')) return;
+    if (e.target.closest('a, button, input, textarea, .avatar-wrapper, .avatar-lightbox, .navbar, .h-pager, .modal-backdrop, .editor-toolbar, .editor-float-btn')) return;
     isDragging = true;
     dragStartX = e.clientX;
     dragStartY = e.clientY;
@@ -2341,10 +2375,11 @@
     });
 
     if (!reducedMotion) {
-      const tailAmp = currentMode === 'perch' && !isFlying ? 0.0025 : 0.008;
+      // Smooth hierarchical rotational breathing & aerial whip (zero segment detachment!)
+      const tailWaveAmp = currentMode === 'perch' && !isFlying ? 0.005 : 0.013;
       tailSegments.forEach((seg) => {
-        seg.pivot.position.y = seg.baseY + Math.sin(t * 2.3 - seg.idx * 0.38) * tailAmp * seg.idx;
-        seg.pivot.position.x = -liveState.turnWhip * 0.035 * seg.idx * seg.idx * 0.15;
+        seg.pivot.rotation.x = seg.basePitch + Math.sin(t * 2.3 - seg.idx * 0.42) * tailWaveAmp;
+        seg.pivot.rotation.y = -liveState.turnWhip * 0.055;
       });
     }
 

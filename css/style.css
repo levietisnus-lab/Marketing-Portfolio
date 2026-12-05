@@ -66,10 +66,11 @@
   --transition-normal: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 
-  --container-max: 1240px;
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  /* Fluid viewport-proportional container & radii (uses vw/rem instead of fixed px!) */
+  --container-max: min(90vw, 77.5rem);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
   --radius-full: 9999px;
 }
 
@@ -83,11 +84,20 @@
 
 html {
   scroll-behavior: smooth;
-  font-size: 16px;
+  /* Fluid vw/vh root scale: keeps full-screen layout proportions across laptops, iMac 5K & any zoom level! */
+  font-size: clamp(13px, min(1.111vw, 1.88vh), 160px);
   background-color: var(--bg-dark);
   color: var(--text-main);
   font-family: var(--font-body);
   overflow-x: hidden;
+  touch-action: pan-y;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
 }
 
 body {
@@ -99,6 +109,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+  touch-action: pan-y;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
@@ -250,7 +261,7 @@ button {
 
 .section-header {
   text-align: center;
-  max-width: 760px;
+  max-width: 47.5rem;
   margin: 0 auto 3.5rem auto;
 }
 
@@ -323,9 +334,9 @@ button {
 
 /* Logo Icon: Electric Cyan */
 .brand-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
   background: var(--cyan);
   display: flex;
   align-items: center;
@@ -389,8 +400,8 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 2.375rem;
+  height: 2.375rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border-subtle);
@@ -596,7 +607,7 @@ button {
   font-size: 1.05rem;
   color: var(--text-muted);
   line-height: 1.75;
-  max-width: 580px;
+  max-width: 36.25rem;
 }
 
 .hero-cta {
@@ -724,7 +735,7 @@ button {
   border-radius: var(--radius-lg);
   backdrop-filter: blur(16px);
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(10.3rem, 1fr));
   gap: 1.25rem;
   box-shadow: var(--shadow-card);
 }
@@ -808,9 +819,9 @@ button {
 }
 
 .value-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
   background: rgba(0, 242, 254, 0.1);
   border: 1px solid rgba(0, 242, 254, 0.25);
   display: flex;
@@ -884,9 +895,9 @@ button {
 }
 
 .service-icon-box {
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
+  width: 3.375rem;
+  height: 3.375rem;
+  border-radius: 0.875rem;
   background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(29, 78, 216, 0.15));
   border: 1px solid rgba(0, 242, 254, 0.3);
   display: flex;
@@ -1143,9 +1154,9 @@ button {
 }
 
 .skill-cat-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
   background: rgba(29, 78, 216, 0.15);
   border: 1px solid rgba(29, 78, 216, 0.35);
   display: flex;
@@ -1153,6 +1164,7 @@ button {
   justify-content: center;
   color: #38bdf8;
   font-size: 1.4rem;
+  flex-shrink: 0;
 }
 
 .skill-cat-title {
@@ -1211,9 +1223,9 @@ button {
 }
 
 .skill-item-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.5625rem;
   background: rgba(0, 242, 254, 0.08);
   border: 1px solid rgba(0, 242, 254, 0.18);
   display: flex;
@@ -1257,7 +1269,7 @@ button {
 /* -------------------- JOURNEY SECTION -------------------- */
 .journey-timeline {
   position: relative;
-  max-width: 860px;
+  max-width: 53.75rem;
   margin: 0 auto;
   padding: 2rem 0;
 }
@@ -1267,14 +1279,14 @@ button {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 20px;
-  width: 2px;
+  left: 1.25rem;
+  width: 0.125rem;
   background: linear-gradient(180deg, var(--cyan) 0%, var(--blue-cobalt) 70%, transparent 100%);
 }
 
 .timeline-item {
   position: relative;
-  padding-left: 55px;
+  padding-left: 3.45rem;
   margin-bottom: 2.8rem;
 }
 
@@ -1284,10 +1296,10 @@ button {
 
 .timeline-dot {
   position: absolute;
-  left: 13px;
-  top: 6px;
-  width: 16px;
-  height: 16px;
+  left: 0.8125rem;
+  top: 0.375rem;
+  width: 1rem;
+  height: 1rem;
   border-radius: 50%;
   background: #000000;
   border: 3px solid var(--cyan);
@@ -1362,7 +1374,7 @@ button {
 /* Contact section without the form: center the info card */
 .contact-grid--single {
   grid-template-columns: 1fr;
-  max-width: 640px;
+  max-width: 40rem;
   margin: 0 auto;
 }
 
@@ -1394,9 +1406,9 @@ button {
 }
 
 .channel-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 2.875rem;
+  height: 2.875rem;
+  border-radius: 0.75rem;
   background: rgba(0, 242, 254, 0.1);
   border: 1px solid rgba(0, 242, 254, 0.25);
   display: flex;
@@ -1432,9 +1444,9 @@ button {
 }
 
 .social-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+  width: 2.625rem;
+  height: 2.625rem;
+  border-radius: 0.625rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-subtle);
   display: flex;
@@ -1593,7 +1605,7 @@ button {
   border: 1px solid var(--border-hover);
   border-radius: var(--radius-lg);
   width: 100%;
-  max-width: 900px;
+  max-width: 56.25rem;
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
@@ -1610,8 +1622,8 @@ button {
   position: absolute;
   top: 1.25rem;
   right: 1.25rem;
-  width: 38px;
-  height: 38px;
+  width: 2.375rem;
+  height: 2.375rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid var(--border-subtle);
@@ -1635,7 +1647,7 @@ button {
 .modal-image-box {
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 380px;
+  max-height: 23.75rem;
   overflow: hidden;
   position: relative;
 }
@@ -1648,7 +1660,7 @@ button {
 
 .modal-image-box.modal-image-box--contain {
   aspect-ratio: 16 / 8.5;
-  max-height: 430px;
+  max-height: 26.875rem;
   background: #ffffff;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -1699,8 +1711,8 @@ button {
 }
 
 .modal-gallery-thumb {
-  width: 38px;
-  height: 26px;
+  width: 2.375rem;
+  height: 1.625rem;
   object-fit: cover;
   border-radius: 4px;
   background: #ffffff;
@@ -2268,8 +2280,8 @@ body.light-theme .modal-strategy-list strong {
 }
 
 .editor-pulse-dot {
-  width: 9px;
-  height: 9px;
+  width: 0.5625rem;
+  height: 0.5625rem;
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 10px #10b981;
@@ -3849,8 +3861,9 @@ body.light-theme .editor-bar-collapsed {
 }
 
 /* Panels not involved in the current move jump without crossing the screen */
-.h-panel.h-skip {
-  transition: none;
+.h-panel.h-skip,
+.h-panel.h-skip * {
+  transition: none !important;
 }
 
 /* ---------- Giant background word ---------- */
@@ -4024,6 +4037,12 @@ body.light-theme .h-bg-word {
   animation-delay: calc(0.5s + var(--i, 0) * 70ms);
 }
 
+/* Radial wheel cards are driven by 60fps turntable physics (opacity + transform);
+   prevent hCardIn from hiding them during the slide or popping backside cards at t=1.9s! */
+.h-panel.is-entering .project-card.wheel-card {
+  animation: none !important;
+}
+
 /* ---------- Pager: prev / count / dots / next ---------- */
 .h-pager {
   position: fixed;
@@ -4066,7 +4085,7 @@ body.h-mode .footer {
 @media (min-width: 1025px) {
   .h-mode .about-section,
   .h-mode .contact-section {
-    min-height: calc(100vh - 140px);
+    min-height: calc(100vh - 8.75rem);
     display: flex;
     align-items: center;
     padding-top: 7.5rem;
@@ -4085,8 +4104,8 @@ body.h-mode .footer {
 }
 
 .h-pager-btn {
-  width: 34px;
-  height: 34px;
+  width: 2.125rem;
+  height: 2.125rem;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -4115,8 +4134,8 @@ body.h-mode .footer {
 }
 
 .h-dot {
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   padding: 0;
   border: none;
   border-radius: var(--radius-full);
@@ -4126,7 +4145,7 @@ body.h-mode .footer {
 }
 
 .h-dot.active {
-  width: 22px;
+  width: 1.375rem;
   background: var(--cyan);
 }
 
@@ -4321,12 +4340,12 @@ body.light-theme .hero-wasp-grid {
   grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
   gap: 2.2rem;
   align-items: center;
-  min-height: 490px;
+  min-height: 30.6rem;
 }
 
 body.light-theme .hero-wasp .hero-content {
   gap: 1.15rem;
-  max-width: 590px;
+  max-width: 37rem;
 }
 
 body.light-theme .hero-identity-row {
@@ -4342,21 +4361,158 @@ body.light-theme .hero-identity-meta {
 }
 
 body.light-theme .hero-wasp .avatar-wrapper.avatar-compact {
+  position: relative;
   display: block;
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
+  width: 3.25rem;
+  height: 3.25rem;
+  min-width: 3.25rem;
   border-radius: 50% !important;
   overflow: hidden !important;
-  padding: 2px;
+  padding: 0.125rem;
   background: linear-gradient(135deg, #101216, #7a838f) !important;
   box-shadow: 0 6px 18px rgba(15, 17, 21, 0.14) !important;
   border: none !important;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
 
 body.light-theme .hero-wasp .avatar-wrapper.avatar-compact:hover {
   transform: scale(1.12);
+  box-shadow: 0 10px 24px rgba(15, 17, 21, 0.24) !important;
+}
+
+body.light-theme .hero-wasp .avatar-wrapper.avatar-compact .avatar-zoom-hint {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(10, 12, 18, 0.42);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+  pointer-events: none;
+}
+
+body.light-theme .hero-wasp .avatar-wrapper.avatar-compact:hover .avatar-zoom-hint,
+body.light-theme .hero-wasp .avatar-wrapper.avatar-compact:focus-visible .avatar-zoom-hint {
+  opacity: 1;
+}
+
+/* Full-Portrait Avatar Lightbox Modal */
+.avatar-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(10, 12, 18, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.avatar-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.avatar-lightbox-card {
+  position: relative;
+  background: #ffffff;
+  border: 2px solid #0a0a0a;
+  border-radius: 1.125rem;
+  padding: 0.9rem;
+  max-width: min(35rem, 92vw);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.45);
+  transform: scale(0.92) translateY(12px);
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.avatar-lightbox.open .avatar-lightbox-card {
+  transform: scale(1) translateY(0);
+}
+
+.avatar-lightbox-close {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.35rem;
+  z-index: 2;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(10, 10, 10, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: #0a0a0a;
+  font-size: 1.25rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.avatar-lightbox-close:hover {
+  background: #0a0a0a;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+.avatar-lightbox-media {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1f4f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-lightbox-media img {
+  display: block;
+  width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+}
+
+.avatar-lightbox-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.35rem 0.2rem;
+}
+
+.avatar-lightbox-caption strong {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #0a0a0a;
+}
+
+.avatar-lightbox-caption span {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #525a65;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .avatar-lightbox-caption {
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .avatar-lightbox-caption span {
+    text-align: left;
+  }
 }
 
 body.light-theme .hero-wasp .avatar-wrapper.avatar-compact .avatar-img {
@@ -4451,7 +4607,7 @@ body.light-theme .hero-wasp .hero-bio {
   font-size: 0.96rem;
   line-height: 1.72;
   color: #4b5563 !important;
-  max-width: 540px;
+  max-width: 34rem;
   animation: waspFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
 }
 
@@ -4598,8 +4754,8 @@ body.light-theme .hero-wasp .stats-strip-wasp .stat-item:not(:first-child)::befo
 }
 
 body.light-theme .hero-wasp .stat-icon-wasp {
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -4702,7 +4858,7 @@ body.light-theme .hero-wasp .stats-strip-wasp .stat-label {
    ============================================================================ */
 .projects-section {
   padding: 5.2rem 0 0.75rem !important;
-  min-height: calc(100vh - 120px);
+  min-height: calc(100vh - 7.5rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -4727,7 +4883,7 @@ body.light-theme .hero-wasp .stats-strip-wasp .stat-label {
 .projects-section .section-subtitle {
   font-size: 0.86rem !important;
   line-height: 1.45 !important;
-  max-width: 660px;
+  max-width: 41.25rem;
   margin-bottom: 0 !important;
 }
 
@@ -4748,8 +4904,8 @@ body.light-theme .hero-wasp .stats-strip-wasp .stat-label {
   width: 100vw;
   max-width: 100vw;
   margin-left: calc(50% - 50vw);
-  /* Fits 100% inside ONE screen across 1366x768 laptop, 1440x900, 1080p, AND 27" iMac! */
-  height: clamp(415px, calc(100vh - 275px), 545px);
+  /* Fluid rem/vh stage height: scales cleanly with vw/vh root across all monitors & zoom levels! */
+  height: clamp(24rem, 58vh, 36rem);
   margin-top: 0.15rem;
   overflow: hidden;
   user-select: none;
@@ -4793,15 +4949,15 @@ body.light-theme .hero-wasp .stats-strip-wasp .stat-label {
 
 body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
   position: absolute;
-  top: 44px;
+  top: 2.75rem;
   left: 50%;
-  width: 262px;
-  height: 342px;
-  margin-left: -131px;
+  width: 16.4rem;
+  height: 21.4rem;
+  margin-left: -8.2rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 22px !important;
+  border-radius: 1.375rem !important;
   transform-origin: center center;
   will-change: transform, opacity;
   cursor: pointer;
@@ -4866,7 +5022,7 @@ body.light-theme #projects-grid.projects-wheel-stage .project-card.card-tone-dar
 #projects-grid.projects-wheel-stage .project-media {
   position: relative;
   width: 100%;
-  height: 158px;
+  height: 9.8rem;
   flex-shrink: 0;
   overflow: hidden;
   background: #e5e8ee;
@@ -5057,18 +5213,18 @@ body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-ac
   color: #0a0a0a !important;
 }
 
-/* Bottom Massive Panoramic Rotating Dial Horizon (1900px diameter -> wide sweeping edge-to-edge curve!) */
+/* Bottom Massive Panoramic Rotating Dial Horizon (fluid rem circle -> scales identically at any resolution!) */
 .wheel-dial-hub {
   position: absolute;
   left: 50%;
-  bottom: -1768px;
+  bottom: -110.5rem;
   transform: translateX(-50%);
-  width: 1900px;
-  height: 1900px;
+  width: 118.75rem;
+  height: 118.75rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.94);
   border: 1.5px solid rgba(15, 17, 21, 0.13);
-  box-shadow: 0 -18px 54px -14px rgba(15, 17, 21, 0.12), inset 0 1px 0 #ffffff;
+  box-shadow: 0 -1.1rem 3.4rem -0.9rem rgba(15, 17, 21, 0.12), inset 0 1px 0 #ffffff;
   backdrop-filter: blur(12px);
   z-index: 80;
   pointer-events: none;
@@ -5104,26 +5260,26 @@ body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-ac
 .wheel-dial-core {
   position: relative;
   z-index: 2;
-  margin-top: 56px;
+  margin-top: 3.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  max-width: 620px;
+  max-width: 39rem;
   padding: 0 1rem;
 }
 
 .wheel-dial-pointer {
   position: absolute;
-  top: -67px;
+  top: -4.2rem;
   left: 50%;
   transform: translateX(-50%);
   width: 0;
   height: 0;
-  border-left: 7px solid transparent;
-  border-right: 7px solid transparent;
-  border-bottom: 10px solid #0a0a0a;
+  border-left: 0.44rem solid transparent;
+  border-right: 0.44rem solid transparent;
+  border-bottom: 0.625rem solid #0a0a0a;
 }
 
 .wheel-dial-meta-row {
@@ -5158,7 +5314,7 @@ body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-ac
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 480px;
+  max-width: 30rem;
 }
 
 .wheel-dial-hint {
@@ -5174,8 +5330,8 @@ body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-ac
   top: 42%;
   transform: translateY(-50%);
   z-index: 90;
-  width: 42px;
-  height: 42px;
+  width: 2.625rem;
+  height: 2.625rem;
   border-radius: 50%;
   border: 1.5px solid #0a0a0a;
   background: rgba(255, 255, 255, 0.92);
@@ -5216,19 +5372,19 @@ body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-ac
   }
 
   #projects-grid.projects-wheel-stage {
-    height: clamp(385px, calc(100vh - 210px), 475px);
+    height: clamp(24rem, calc(100vh - 13.1rem), 29.7rem);
   }
 
   body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
-    top: 34px;
-    width: 236px;
-    height: 306px;
-    margin-left: -118px;
-    border-radius: 20px !important;
+    top: 2.125rem;
+    width: 14.75rem;
+    height: 19.125rem;
+    margin-left: -7.375rem;
+    border-radius: 1.25rem !important;
   }
 
   #projects-grid.projects-wheel-stage .project-media {
-    height: 136px;
+    height: 8.5rem;
   }
 
   #projects-grid.projects-wheel-stage .project-content {
@@ -5245,17 +5401,17 @@ body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-ac
   }
 
   .wheel-dial-hub {
-    bottom: -1784px;
-    width: 1900px;
-    height: 1900px;
+    bottom: -111.5rem;
+    width: 118.75rem;
+    height: 118.75rem;
   }
 
   .wheel-dial-core {
-    margin-top: 48px;
+    margin-top: 3rem;
   }
 
   .wheel-dial-pointer {
-    top: -59px;
+    top: -3.7rem;
   }
 }
 
@@ -5292,19 +5448,19 @@ body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-ac
   }
 
   #projects-grid.projects-wheel-stage {
-    height: clamp(360px, calc(100vh - 165px), 445px);
+    height: clamp(22.5rem, calc(100vh - 10.3rem), 27.8rem);
   }
 
   body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
-    top: 26px;
-    width: 222px;
-    height: 282px;
-    margin-left: -111px;
-    border-radius: 18px !important;
+    top: 1.625rem;
+    width: 13.875rem;
+    height: 17.625rem;
+    margin-left: -6.9375rem;
+    border-radius: 1.125rem !important;
   }
 
   #projects-grid.projects-wheel-stage .project-media {
-    height: 122px;
+    height: 7.625rem;
   }
 
   #projects-grid.projects-wheel-stage .project-content {
@@ -5323,17 +5479,17 @@ body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-ac
   }
 
   .wheel-dial-hub {
-    bottom: -1802px;
-    width: 1900px;
-    height: 1900px;
+    bottom: -112.6rem;
+    width: 118.75rem;
+    height: 118.75rem;
   }
 
   .wheel-dial-core {
-    margin-top: 42px;
+    margin-top: 2.65rem;
   }
 
   .wheel-dial-pointer {
-    top: -53px;
+    top: -3.35rem;
   }
 }
 
@@ -5351,62 +5507,101 @@ body.light-theme #projects-grid.projects-wheel-stage .card-tone-dark.is-wheel-ac
 /* Responsive Radial Wheel Adjustments */
 @media (max-width: 1024px) {
   #projects-grid.projects-wheel-stage {
-    height: 510px;
+    height: 31.875rem;
   }
 
   body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
-    top: 56px;
-    width: 248px;
-    height: 336px;
-    margin-left: -124px;
+    top: 3.5rem;
+    width: 15.5rem;
+    height: 21rem;
+    margin-left: -7.75rem;
   }
 
   #projects-grid.projects-wheel-stage .project-media {
-    height: 156px;
+    height: 9.75rem;
   }
 
   .wheel-dial-hub {
-    bottom: -1380px;
-    width: 1480px;
-    height: 1480px;
+    bottom: -86.25rem;
+    width: 92.5rem;
+    height: 92.5rem;
   }
 }
 
 @media (max-width: 600px) {
   #projects-grid.projects-wheel-stage {
-    height: 480px;
+    height: 30rem;
     -webkit-mask-image: none;
     mask-image: none;
   }
 
   body.light-theme #projects-grid.projects-wheel-stage .project-card.wheel-card {
-    top: 46px;
-    width: 232px;
-    height: 320px;
-    margin-left: -116px;
+    top: 2.875rem;
+    width: 14.5rem;
+    height: 20rem;
+    margin-left: -7.25rem;
   }
 
   #projects-grid.projects-wheel-stage .project-media {
-    height: 145px;
+    height: 9.06rem;
   }
 
   .wheel-nav-btn {
-    width: 36px;
-    height: 36px;
+    width: 2.25rem;
+    height: 2.25rem;
     top: 40%;
   }
 
-  .wheel-nav-prev { left: 4px; }
-  .wheel-nav-next { right: 4px; }
+  .wheel-nav-prev { left: 0.25rem; }
+  .wheel-nav-next { right: 0.25rem; }
 
   .wheel-dial-hub {
-    bottom: -890px;
-    width: 980px;
-    height: 980px;
+    bottom: -55.625rem;
+    width: 61.25rem;
+    height: 61.25rem;
   }
 
   .wheel-dial-name {
-    max-width: 240px;
+    max-width: 15rem;
     font-size: 0.78rem;
   }
+}
+
+/* ============================================================================
+   VERTICAL BOTTOM -> TOP PARALLAX SLIDE (ANY TAB -> CASE STUDIES #projects)
+   Uses the exact same parallax-tabs easing/depth/recede feel, directed bottom -> top!
+   ============================================================================ */
+.h-panel.h-v-enter-start {
+  transition: none !important;
+  z-index: 4 !important;
+  transform: translate3d(0, 100vh, 0) !important;
+  opacity: 0.9 !important;
+}
+
+.h-panel.h-v-enter-start :is(.section-badge, .section-title, .section-subtitle, .project-filters, .projects-grid, .h-bg-word) {
+  transition: none !important;
+  translate: 0 calc(var(--depth, 0.2) * 32vh) !important;
+}
+
+.h-panel.h-v-enter {
+  z-index: 4 !important;
+  transform: translate3d(0, 0, 0) !important;
+  opacity: 1 !important;
+}
+
+.h-panel.h-v-enter :is(.section-badge, .section-title, .section-subtitle, .project-filters, .projects-grid, .h-bg-word) {
+  translate: 0 0 !important;
+}
+
+.h-panel.h-v-leave {
+  z-index: 1 !important;
+  transform: translate3d(0, -24vh, 0) scale(0.92) !important;
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.h-panel.h-v-leave :is(.section-badge, .section-title, .section-subtitle, .project-filters,
+  .services-grid, .projects-grid, .skills-grid, .journey-timeline, .contact-grid,
+  .hero-content, .hero-visual, .stats-strip, .about-text, .about-cards, .h-bg-word) {
+  translate: 0 calc(var(--depth, 0.2) * -22vh) !important;
 }

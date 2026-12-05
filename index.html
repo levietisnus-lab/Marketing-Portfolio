@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Lê Đức Việt | Digital Marketing Executive – Performance & Growth</title>
     <meta name="description"
         content="Portfolio của Lê Đức Việt – Digital Marketing Executive: Meta Ads, TikTok Shop GMV Max, phễu lead B2B, Affiliate/KOC và Growth Branding với số liệu thực tế.">
@@ -36,7 +36,7 @@
     <link rel="stylesheet" href="assets/vendor/cropper.min.css">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=20261204wheel6">
+    <link rel="stylesheet" href="css/style.css?v=20261205fluid3">
 </head>
 
 <body class="light-theme">
@@ -128,8 +128,10 @@
                         <div class="hero-content">
                             <!-- Compact Portrait Badge + Availability Status (keeps right stage 100% open for 3D Dragonfly) -->
                             <div class="hero-identity-row">
-                                <div class="avatar-wrapper avatar-compact" title="Lê Đức Việt">
+                                <div class="avatar-wrapper avatar-compact" id="hero-avatar-trigger" role="button" tabindex="0"
+                                    title="Bấm để xem ảnh đầy đủ" aria-label="Xem ảnh chân dung Lê Đức Việt">
                                     <img src="assets/images/intern_Marketing__2__cropped_jpg_1791365154973.jpg" alt="Lê Đức Việt Portrait" class="avatar-img">
+                                    <span class="avatar-zoom-hint" aria-hidden="true"><i class="ri-zoom-in-line"></i></span>
                                 </div>
                                 <div class="hero-identity-meta">
                                     <div class="hero-greeting" data-i18n="hero.greeting">Xin chào, mình là</div>
@@ -586,13 +588,31 @@
         </div>
     </div>
 
+    <!-- ==================== AVATAR FULL-PHOTO LIGHTBOX ==================== -->
+    <div class="avatar-lightbox" id="avatar-lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-label="Ảnh chân dung Lê Đức Việt">
+        <div class="avatar-lightbox-card">
+            <button type="button" class="avatar-lightbox-close" id="avatar-lightbox-close" aria-label="Đóng ảnh">
+                <i class="ri-close-line"></i>
+            </button>
+            <div class="avatar-lightbox-media">
+                <img id="avatar-lightbox-img" src="assets/images/intern_Marketing__2__cropped_jpg_1791365154973.jpg"
+                    alt="Lê Đức Việt">
+            </div>
+            <div class="avatar-lightbox-caption">
+                <strong id="avatar-lightbox-name">LÊ ĐỨC VIỆT</strong>
+                <span id="avatar-lightbox-role">Performance &amp; Growth Marketing</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Scripts -->
     <script src="assets/vendor/cropper.min.js"></script>
     <script src="assets/vendor/three.min.js"></script>
     <script src="js/data.js?v=20261203wasp"></script>
-    <script src="js/app.js?v=20261204wheel6"></script>
-    <script src="js/parallax-tabs.js?v=20261203perch"></script>
-    <script src="js/hero-dragonfly-3d.js?v=20261204ac1"></script>
+    <script src="js/app.js?v=20261205fluid1"></script>
+    <script src="js/parallax-tabs.js?v=20261205vslide2"></script>
+    <script src="js/hero-dragonfly-3d.js?v=20261205fluid2"></script>
     <script src="js/editor.js?v=20261203wasp"></script>
 </body>
 

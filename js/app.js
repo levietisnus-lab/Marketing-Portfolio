@@ -14,6 +14,23 @@
 (function () {
   'use strict';
 
+  // --- ZOOM-LOCK GUARD (blocks accidental Ctrl/Cmd + Wheel, Ctrl/Cmd + +/-/0, and pinch-zoom) ---
+  window.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && ['+', '=', '-', '_', '0'].includes(e.key)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach((evt) => {
+    document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+  });
+
   // --- STATE MANAGEMENT ---
   // Temporarily lock Light Mode (flip to false to re-enable Dark Neon style)
   const FORCE_LIGHT_THEME = true;
@@ -301,16 +318,17 @@
   function getWheelMetrics() {
     const w = window.innerWidth;
     const h = window.innerHeight;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     if (w <= 600) {
-      return { radius: 680, stepDeg: 17, liftY: 16 };
+      return { radius: 44 * rem, stepDeg: 17, liftY: 1.0 * rem };
     }
     if (h <= 720) {
-      return { radius: 1260, stepDeg: 13.0, liftY: 18 };
+      return { radius: 80 * rem, stepDeg: 13.0, liftY: 1.15 * rem };
     }
     if (h <= 840 || w <= 1200) {
-      return { radius: 1360, stepDeg: 13.0, liftY: 22 };
+      return { radius: 86 * rem, stepDeg: 13.0, liftY: 1.4 * rem };
     }
-    return { radius: 1540, stepDeg: 12.5, liftY: 28 };
+    return { radius: 96 * rem, stepDeg: 12.5, liftY: 1.75 * rem };
   }
 
   function isProjectsTabVisible() {
@@ -1118,9 +1136,69 @@
   modalBackdrop.addEventListener('click', (e) => {
     if (e.target === modalBackdrop) closeModal();
   });
+
+  // Full-Portrait Avatar Lightbox (clicking the small circular Hero avatar shows full photo!)
+  const avatarTrigger = document.getElementById('hero-avatar-trigger');
+  const avatarLightbox = document.getElementById('avatar-lightbox');
+  const avatarLightboxImg = document.getElementById('avatar-lightbox-img');
+  const avatarLightboxClose = document.getElementById('avatar-lightbox-close');
+  const avatarLightboxName = document.getElementById('avatar-lightbox-name');
+  const avatarLightboxRole = document.getElementById('avatar-lightbox-role');
+
+  function openAvatarLightbox() {
+    if (!avatarLightbox || !avatarTrigger) return;
+    const imgEl = avatarTrigger.querySelector('img');
+    const dict = getDict();
+    if (avatarLightboxImg && imgEl) {
+      avatarLightboxImg.src = imgEl.currentSrc || imgEl.src;
+    }
+    if (avatarLightboxName && dict.hero && dict.hero.name) {
+      avatarLightboxName.textContent = dict.hero.name.toUpperCase();
+    }
+    if (avatarLightboxRole && dict.hero && dict.hero.subRole) {
+      avatarLightboxRole.textContent = dict.hero.subRole;
+    }
+    avatarLightbox.classList.add('open');
+    avatarLightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAvatarLightbox() {
+    if (!avatarLightbox) return;
+    avatarLightbox.classList.remove('open');
+    avatarLightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (avatarTrigger && avatarLightbox) {
+    avatarTrigger.addEventListener('click', (e) => {
+      if (e.target.closest('.editor-img-actions-wrap, .editor-img-btn')) return;
+      e.stopPropagation();
+      openAvatarLightbox();
+    });
+    avatarTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openAvatarLightbox();
+      }
+    });
+    if (avatarLightboxClose) {
+      avatarLightboxClose.addEventListener('click', closeAvatarLightbox);
+    }
+    avatarLightbox.addEventListener('click', (e) => {
+      if (e.target === avatarLightbox) closeAvatarLightbox();
+    });
+  }
+
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) {
-      closeModal();
+    if (e.key === 'Escape') {
+      if (avatarLightbox && avatarLightbox.classList.contains('open')) {
+        closeAvatarLightbox();
+        return;
+      }
+      if (modalBackdrop.classList.contains('open')) {
+        closeModal();
+      }
     }
   });
 
